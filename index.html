@@ -181,6 +181,10 @@
                     <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-gold-400"></i>
                     <span>Sincronizar Drive</span>
                 </button>
+                <button onclick="openCloudSettingsModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
+                    <i data-lucide="cloud-upload" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span>Nube Drive</span>
+                </button>
                 <button onclick="openChangePinModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
                     <i data-lucide="key-round" class="w-3.5 h-3.5 text-gold-400"></i>
                     <span>Usuario y Contraseña</span>
@@ -1065,6 +1069,222 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- MODAL: CLOUD DRIVE SYNC CONFIG (ADMIN ONLY)                           -->
+    <!-- ===================================================================== -->
+    <div id="cloudSettingsModal" class="fixed inset-0 z-[80] hidden overflow-y-auto bg-navy-950/70 backdrop-blur-xs p-4">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white w-full max-w-lg rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+                <div class="flex items-center justify-between px-6 py-4 bg-navy-900 text-white border-b border-gold-500/30">
+                    <h3 class="font-display text-lg font-bold flex items-center gap-2">
+                        <i data-lucide="cloud-upload" class="w-5 h-5 text-gold-400"></i>
+                        <span>Sincronización Automática con Google Drive</span>
+                    </h3>
+                    <button onclick="closeCloudSettingsModal()" class="p-1.5 rounded-lg text-slate-300 hover:text-white">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-sm">
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                        Al guardar, editar o borrar un vehículo desde el panel Admin, el sitio puede enviar los datos y las fotos a tu Google Apps Script para crear la subcarpeta en <strong>MYA Automotores Bendy - Fotos Web</strong>, subir las imágenes y publicar el catálogo en la nube para todos los visitantes.
+                    </p>
+
+                    <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div>
+                            <span class="block text-xs font-bold text-navy-900">Subida automática al guardar en Admin</span>
+                            <span class="block text-[11px] text-slate-500">Crea carpeta, sube fotos y actualiza el catálogo compartido</span>
+                        </div>
+                        <input type="checkbox" id="cloudSyncEnabledToggle" class="w-4 h-4 accent-navy-900 cursor-pointer">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">URL de Web App (Google Apps Script)</label>
+                        <input type="url" id="cloudApiUrlInput" placeholder="https://script.google.com/macros/s/AKfycbyoRRn0CDbQAHq0MfQjPlxk5ERZYeE1TB-vCkLi11EmjqVJsTtx946NDZt9DhjHFbLvrw/exec"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-navy-900 focus:bg-white focus:outline-none focus:border-gold-500">
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-navy-900 text-slate-200 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-gold-400">Código para Google Apps Script (con subida real a Drive)</span>
+                            <button type="button" onclick="copyAppsScriptCode()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white transition">
+                                <i data-lucide="copy" class="w-3 h-3 text-gold-400"></i>
+                                <span>Copiar código</span>
+                            </button>
+                        </div>
+                        <pre id="appsScriptSnippet" class="text-[10px] leading-relaxed text-slate-300 bg-navy-950 p-3 rounded-lg overflow-x-auto max-h-40 select-all">function doGet() {
+  const root = getOrCreateRootFolder_();
+  const catalogFile = getOrCreateCatalogFile_(root);
+  let savedCatalog = [];
+  try {
+    const raw = catalogFile.getBlob().getDataAsString('utf-8');
+    if (raw) savedCatalog = JSON.parse(raw);
+  } catch (e) {}
+
+  const folders = {};
+  const subfolders = root.getFolders();
+  while (subfolders.hasNext()) {
+    const folder = subfolders.next();
+    const files = folder.getFiles();
+    const imgs = [];
+    while (files.hasNext()) {
+      const f = files.next();
+      if (f.getMimeType().startsWith('image/')) {
+        imgs.push({ name: f.getName(), url: 'https://lh3.googleusercontent.com/d/' + f.getId() + '=w1200' });
+      }
+    }
+    imgs.sort((a, b) => a.name.localeCompare(b.name));
+    folders[folder.getName()] = imgs.map(x => x.url);
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({
+    vehicles: Array.isArray(savedCatalog) ? savedCatalog : [],
+    folders: folders
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  try {
+    const payload = JSON.parse(e.postData.contents);
+    const root = getOrCreateRootFolder_();
+
+    if (payload.action === 'upsertVehicle' && payload.vehicle) {
+      const v = payload.vehicle;
+      const folderName = (v.driveFolder && v.driveFolder.trim())
+        ? v.driveFolder.trim()
+        : `${v.brand} ${v.model} ${v.year}`.trim();
+      const subFolder = getOrCreateSubfolder_(root, folderName);
+
+      // Borrar fotos anteriores si se reemplazan desde la web
+      if (payload.replacePhotos && Array.isArray(v.newPhotosDataUrl) && v.newPhotosDataUrl.length > 0) {
+        const existingFiles = subFolder.getFiles();
+        while (existingFiles.hasNext()) {
+          existingFiles.next().setTrashed(true);
+        }
+      }
+
+      const uploadedUrls = [];
+      if (Array.isArray(v.newPhotosDataUrl) && v.newPhotosDataUrl.length > 0) {
+        v.newPhotosDataUrl.forEach((dataUrl, idx) => {
+          const parts = dataUrl.split(',');
+          const mimeMatch = parts[0].match(/:(.*?);/);
+          const mimeType = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+          const bytes = Utilities.base64Decode(parts[1]);
+          const prefix = String(idx + 1).padStart(2, '0');
+          const safeName = `${prefix}-${v.brand}-${v.model}-${v.year}.jpg`
+            .replace(/[^a-zA-Z0-9._-]/g, '_');
+          const blob = Utilities.newBlob(bytes, mimeType, safeName);
+          const created = subFolder.createFile(blob);
+          uploadedUrls.push('https://lh3.googleusercontent.com/d/' + created.getId() + '=w1200');
+        });
+      }
+
+      // Leer imágenes actuales en la subcarpeta si no hubo nuevas dataUrls
+      if (uploadedUrls.length === 0) {
+        const files = subFolder.getFiles();
+        const existingList = [];
+        while (files.hasNext()) {
+          const f = files.next();
+          if (f.getMimeType().startsWith('image/')) {
+            existingList.push({ name: f.getName(), url: 'https://lh3.googleusercontent.com/d/' + f.getId() + '=w1200' });
+          }
+        }
+        existingList.sort((a, b) => a.name.localeCompare(b.name));
+        existingList.forEach(item => uploadedUrls.push(item.url));
+      }
+
+      if (uploadedUrls.length > 0) {
+        v.images = uploadedUrls;
+      }
+      delete v.newPhotosDataUrl;
+      v.driveFolder = folderName;
+
+      const list = readCatalog_(root);
+      const idx = list.findIndex(item => item.id === v.id);
+      if (idx !== -1) list[idx] = v;
+      else list.unshift(v);
+      writeCatalog_(root, list);
+
+      return ContentService.createTextOutput(JSON.stringify({ ok: true, vehicle: v, folder: folderName }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (payload.action === 'deleteVehicle' && payload.id) {
+      const list = readCatalog_(root).filter(item => item.id !== payload.id);
+      writeCatalog_(root, list);
+      return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (payload.action === 'saveCatalog' && Array.isArray(payload.vehicles)) {
+      const cleaned = payload.vehicles.map(item => {
+        const copy = Object.assign({}, item);
+        delete copy.newPhotosDataUrl;
+        return copy;
+      });
+      writeCatalog_(root, cleaned);
+      return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Acción no reconocida' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function getOrCreateRootFolder_() {
+  const name = 'MYA Automotores Bendy - Fotos Web';
+  const it = DriveApp.getFoldersByName(name);
+  if (it.hasNext()) return it.next();
+  return DriveApp.createFolder(name);
+}
+
+function getOrCreateSubfolder_(root, subName) {
+  const it = root.getFoldersByName(subName);
+  if (it.hasNext()) return it.next();
+  return root.createFolder(subName);
+}
+
+function getOrCreateCatalogFile_(root) {
+  const fileName = 'mya-catalogo-nube.json';
+  const it = root.getFilesByName(fileName);
+  if (it.hasNext()) return it.next();
+  return root.createFile(fileName, '[]', MimeType.PLAIN_TEXT);
+}
+
+function readCatalog_(root) {
+  const file = getOrCreateCatalogFile_(root);
+  try {
+    const txt = file.getBlob().getDataAsString('utf-8');
+    const arr = JSON.parse(txt);
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function writeCatalog_(root, list) {
+  const file = getOrCreateCatalogFile_(root);
+  file.setContent(JSON.stringify(list, null, 2));
+}</pre>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-end gap-2.5">
+                        <button type="button" onclick="closeCloudSettingsModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition">
+                            Cancelar
+                        </button>
+                        <button type="button" onclick="saveCloudSettings()" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition">
+                            Guardar configuración
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- MODAL: DELETE CONFIRMATION (CUSTOM, NO NATIVE CONFIRM)                -->
     <!-- ===================================================================== -->
     <div id="deleteConfirmModal" class="fixed inset-0 z-[80] hidden overflow-y-auto bg-navy-950/70 backdrop-blur-xs p-4">
@@ -1092,7 +1312,9 @@
     <!-- ===================================================================== -->
     <script>
         const WHATSAPP_NUMBER = "5491123290769";
-        const DRIVE_API_URL = "https://script.google.com/macros/s/AKfycbxSoNfdkNJ4dJnXymr7fuSXzax6Fb7ZHZ3CPDrfIbIyN3Og625wYSONdBBz-9JYBZsO0g/exec";
+        const DEFAULT_DRIVE_API_URL = "https://script.google.com/macros/s/AKfycbyoRRn0CDbQAHq0MfQjPlxk5ERZYeE1TB-vCkLi11EmjqVJsTtx946NDZt9DhjHFbLvrw/exec";
+        const CLOUD_CONFIG_KEY = "mya_bendy_cloud_sync_v1";
+        let pendingNewPhotosDataUrl = [];
         const STORAGE_KEY = "mya_bendy_catalog_v2";
         const AUTH_KEY = "mya_bendy_auth_v5";
         const SESSION_KEY = "mya_bendy_admin_session_v5";
@@ -1345,32 +1567,142 @@
             return bestMatch ? driveCatalog[bestMatch] : null;
         }
 
-        async function syncDrivePhotos(manual = false) {
-            if (!DRIVE_API_URL) return;
+        function getCloudConfig() {
             try {
-                if (manual) showToast("Sincronizando fotos desde Google Drive...", "info");
-                const response = await fetch(DRIVE_API_URL, { cache: "no-store" });
+                const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        enabled: parsed.enabled !== false,
+                        apiUrl: (parsed.apiUrl || DEFAULT_DRIVE_API_URL).trim()
+                    };
+                }
+            } catch {}
+            return { enabled: true, apiUrl: DEFAULT_DRIVE_API_URL };
+        }
+
+        function openCloudSettingsModal() {
+            if (!isAdmin) return;
+            const cfg = getCloudConfig();
+            document.getElementById("cloudSyncEnabledToggle").checked = cfg.enabled;
+            document.getElementById("cloudApiUrlInput").value = cfg.apiUrl;
+            document.getElementById("cloudSettingsModal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeCloudSettingsModal() {
+            document.getElementById("cloudSettingsModal").classList.add("hidden");
+        }
+
+        function saveCloudSettings() {
+            if (!isAdmin) return;
+            const enabled = document.getElementById("cloudSyncEnabledToggle").checked;
+            const apiUrl = document.getElementById("cloudApiUrlInput").value.trim() || DEFAULT_DRIVE_API_URL;
+            localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify({ enabled, apiUrl }));
+            closeCloudSettingsModal();
+            showToast("Configuración de Google Drive guardada", "success");
+        }
+
+        function copyAppsScriptCode() {
+            const codeEl = document.getElementById("appsScriptSnippet");
+            if (!codeEl) return;
+            navigator.clipboard?.writeText(codeEl.textContent).then(() => {
+                showToast("Código de Google Apps Script copiado", "success");
+            }).catch(() => {
+                showToast("Seleccioná el código y copialo con Ctrl+C", "info");
+            });
+        }
+
+        async function pushVehicleToDriveCloud(vehicleRecord, newPhotosDataUrl = [], replacePhotos = false) {
+            const cfg = getCloudConfig();
+            if (!cfg.enabled || !cfg.apiUrl) return null;
+
+            const payload = {
+                action: "upsertVehicle",
+                replacePhotos,
+                vehicle: Object.assign({}, vehicleRecord, {
+                    newPhotosDataUrl
+                })
+            };
+
+            const response = await fetch(cfg.apiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) throw new Error("Error HTTP al subir a Google Drive");
+            const data = await response.json();
+            if (data && data.ok === false) {
+                throw new Error(data.error || "Apps Script devolvió error");
+            }
+            return data;
+        }
+
+        async function deleteVehicleFromDriveCloud(id) {
+            const cfg = getCloudConfig();
+            if (!cfg.enabled || !cfg.apiUrl) return;
+            try {
+                await fetch(cfg.apiUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({ action: "deleteVehicle", id })
+                });
+            } catch (err) {
+                console.warn("No se pudo eliminar en Drive nube:", err);
+            }
+        }
+
+        async function syncDrivePhotos(manual = false) {
+            const cfg = getCloudConfig();
+            const apiUrl = cfg.apiUrl;
+            if (!apiUrl) return;
+            try {
+                if (manual) showToast("Sincronizando catálogo y fotos desde Google Drive...", "info");
+                const response = await fetch(apiUrl, { cache: "no-store" });
                 if (!response.ok) throw new Error("Error de conexión con Apps Script");
-                const catalog = await response.json();
-                if (catalog.error) {
-                    if (manual) showToast("Drive: " + catalog.error, "error");
+                const payload = await response.json();
+                if (payload.error) {
+                    if (manual) showToast("Drive: " + payload.error, "error");
                     return;
                 }
 
+                // Soporta tanto formato nuevo { vehicles, folders } como formato legacy { "Carpeta": [urls] }
+                const isStructured = payload && typeof payload === "object" && Array.isArray(payload.vehicles);
+                const foldersCatalog = isStructured ? (payload.folders || {}) : payload;
+
+                let changedCatalog = false;
                 let updatedCount = 0;
+
+                if (isStructured && payload.vehicles.length > 0) {
+                    const merged = [...payload.vehicles];
+                    // Conserva vehículos locales que aún no se hayan subido a la nube
+                    vehicles.forEach(localV => {
+                        if (!merged.some(cloudV => cloudV.id === localV.id)) {
+                            merged.push(localV);
+                        }
+                    });
+                    if (JSON.stringify(vehicles) !== JSON.stringify(merged)) {
+                        vehicles = merged;
+                        changedCatalog = true;
+                    }
+                }
+
                 vehicles.forEach(v => {
-                    const matchedImages = findDriveImagesForVehicle(v, catalog);
+                    const matchedImages = findDriveImagesForVehicle(v, foldersCatalog);
                     if (matchedImages && matchedImages.length > 0) {
-                        const changed = JSON.stringify(v.images) !== JSON.stringify(matchedImages);
-                        if (changed) {
+                        const imgChanged = JSON.stringify(v.images) !== JSON.stringify(matchedImages);
+                        if (imgChanged) {
                             v.images = matchedImages;
                             updatedCount++;
+                            changedCatalog = true;
                         }
                     }
                 });
 
-                if (updatedCount > 0) {
+                if (changedCatalog) {
                     saveVehicles();
+                    populateFilterOptions();
                     renderVehicles();
                     if (currentShowroomVehicle) {
                         const refreshed = vehicles.find(item => item.id === currentShowroomVehicle.id);
@@ -1380,7 +1712,14 @@
                             updateShowroomGallery(false);
                         }
                     }
-                    if (manual) showToast(`Fotos actualizadas en ${updatedCount} ${updatedCount === 1 ? "vehículo" : "vehículos"}`, "success");
+                    if (manual) {
+                        showToast(
+                            updatedCount > 0
+                                ? `Catálogo y fotos actualizados (${updatedCount} con carpetas de Drive)`
+                                : "Catálogo sincronizado desde Google Drive",
+                            "success"
+                        );
+                    }
                 } else if (manual) {
                     showToast("Catálogo ya actualizado con Google Drive", "success");
                 }
@@ -2028,6 +2367,7 @@
             document.getElementById("vehicleForm").reset();
             document.getElementById("editVehicleId").value = "";
             formPhotos = [];
+            pendingNewPhotosDataUrl = [];
 
             if (editId) {
                 const v = vehicles.find(item => item.id === editId);
@@ -2094,7 +2434,9 @@
                         canvas.width = w;
                         canvas.height = h;
                         canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-                        formPhotos.push(canvas.toDataURL("image/jpeg", 0.82));
+                        const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+                        formPhotos.push(compressedDataUrl);
+                        pendingNewPhotosDataUrl.push(compressedDataUrl);
                         renderFormPhotos();
                     };
                     img.src = e.target.result;
@@ -2123,7 +2465,10 @@
         }
 
         function removeFormPhoto(idx) {
+            const removed = formPhotos[idx];
             formPhotos.splice(idx, 1);
+            const rawIdx = pendingNewPhotosDataUrl.indexOf(removed);
+            if (rawIdx !== -1) pendingNewPhotosDataUrl.splice(rawIdx, 1);
             renderFormPhotos();
         }
 
@@ -2171,6 +2516,9 @@
                     : [`https://placehold.co/1200x700/0F172A/C5A87A?text=${encodeURIComponent(brand + " " + model)}`]
             };
 
+            const photosToUpload = [...pendingNewPhotosDataUrl];
+            const isNewOrHasNewPhotos = !editId || photosToUpload.length > 0;
+
             if (editId) {
                 const idx = vehicles.findIndex(v => v.id === editId);
                 if (idx !== -1) vehicles[idx] = record;
@@ -2184,6 +2532,27 @@
             populateFilterOptions();
             renderVehicles();
             closeVehicleFormModal();
+
+            const cfg = getCloudConfig();
+            if (cfg.enabled) {
+                showToast("Creando carpeta y subiendo a Google Drive...", "info");
+                pushVehicleToDriveCloud(record, photosToUpload, isNewOrHasNewPhotos)
+                    .then(res => {
+                        if (res && res.vehicle) {
+                            const idx = vehicles.findIndex(item => item.id === record.id);
+                            if (idx !== -1) {
+                                vehicles[idx] = Object.assign({}, vehicles[idx], res.vehicle);
+                                saveVehicles();
+                                renderVehicles();
+                            }
+                        }
+                        showToast(`Guardado en Drive (${res?.folder || record.brand + " " + record.model})`, "success");
+                    })
+                    .catch(err => {
+                        console.warn("Drive sync notice:", err);
+                        showToast("Guardado local. Actualizá el Apps Script para crear carpetas desde la web.", "info");
+                    });
+            }
         }
 
         function toggleSold(id) {
@@ -2239,7 +2608,23 @@
                             saveVehicles();
                             renderVehicles();
                             showToast(`Fotos actualizadas (${compressed.length})`, "success");
+                            const targetVeh = vehicles[idx];
                             quickPhotoVehicleId = null;
+                            if (getCloudConfig().enabled) {
+                                pushVehicleToDriveCloud(targetVeh, compressed, true)
+                                    .then(res => {
+                                        if (res && res.vehicle) {
+                                            const cIdx = vehicles.findIndex(item => item.id === targetVeh.id);
+                                            if (cIdx !== -1) {
+                                                vehicles[cIdx] = Object.assign({}, vehicles[cIdx], res.vehicle);
+                                                saveVehicles();
+                                                renderVehicles();
+                                            }
+                                        }
+                                        showToast("Fotos subidas a Google Drive", "success");
+                                    })
+                                    .catch(() => {});
+                            }
                         }
                     };
                     img.src = e.target.result;
@@ -2264,12 +2649,14 @@
 
         function confirmDeleteVehicle() {
             if (!isAdmin || !pendingDeleteId) return;
-            vehicles = vehicles.filter(v => v.id !== pendingDeleteId);
+            const deletedId = pendingDeleteId;
+            vehicles = vehicles.filter(v => v.id !== deletedId);
             saveVehicles();
             populateFilterOptions();
             renderVehicles();
             closeDeleteModal();
             showToast("Vehículo eliminado", "info");
+            deleteVehicleFromDriveCloud(deletedId);
         }
 
         // =====================================================================
