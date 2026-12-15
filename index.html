@@ -862,11 +862,20 @@
                             </button>
                         </div>
                     </div>
-                    <!--<p class="text-[11px] text-slate-400 text-center pt-0.5">
-                        Acceso inicial: <span class="font-semibold text-navy-900">admin</span> / <span class="font-semibold text-navy-900">mya2026</span>
-                    </p> -->
-
-                    <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Verificación de seguridad</label>
+                        <div class="flex items-center gap-2">
+                            <canvas id="captchaCanvas" width="150" height="44" class="rounded-xl border border-slate-200 bg-slate-900 flex-shrink-0"></canvas>
+                            <button type="button" onclick="generateCaptcha()" title="Generar nuevo código"
+                                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-200 transition flex-shrink-0">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            </button>
+                            <input type="text" id="captchaInput" required maxlength="6" autocomplete="off" placeholder="Código"
+                                   class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-navy-900 text-sm font-bold tracking-widest uppercase text-center focus:bg-white focus:outline-none focus:border-gold-500">
+                        </div>
+                    </div>
+                    <p id="loginLockMsg" class="hidden text-xs font-semibold text-rose-600 text-center bg-rose-50 border border-rose-200 rounded-xl py-2 px-3"></p>
+                    <button type="submit" id="adminLoginSubmitBtn" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition">
                         Ingresar
                     </button>
                 </form>
@@ -1085,10 +1094,13 @@
         const WHATSAPP_NUMBER = "5491123290769";
         const DRIVE_API_URL = "https://script.google.com/macros/s/AKfycbxSoNfdkNJ4dJnXymr7fuSXzax6Fb7ZHZ3CPDrfIbIyN3Og625wYSONdBBz-9JYBZsO0g/exec";
         const STORAGE_KEY = "mya_bendy_catalog_v2";
-        const AUTH_KEY = "mya_bendy_auth_v4";
-        const SESSION_KEY = "mya_bendy_admin_session_v4";
-        const DEFAULT_USER = "admin-automotores";
-        const DEFAULT_PASS = "mya_2026";
+        const AUTH_KEY = "mya_bendy_auth_v5";
+        const SESSION_KEY = "mya_bendy_admin_session_v5";
+        const LOCKOUT_KEY = "mya_bendy_lockout_v5";
+        const DEFAULT_USER_HASH = "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918";
+        const DEFAULT_PASS_HASH = "e255732200dd9b24e3d97023c6c60a4b5d1cf10e7d191124f20fa222c4fa068f";
+        const DEFAULT_USER_LABEL = "admin";
+        let currentCaptchaCode = "";
 
         // 6 Real Vehicles from MYA Automotores Bendy (@myaconductores)
         const DEFAULT_VEHICLES = [
@@ -1609,15 +1621,111 @@
             lucide.createIcons();
         }
 
+        async function sha256Hex(text) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(text);
+            const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+            return Array.from(new Uint8Array(hashBuffer))
+                .map(b => b.toString(16).padStart(2, "0"))
+                .join("");
+        }
+
         function getSavedCredentials() {
             try {
                 const raw = localStorage.getItem(AUTH_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (parsed.user && parsed.pass) return parsed;
+                    if (parsed.userHash && parsed.passHash) return parsed;
                 }
             } catch {}
-            return { user: DEFAULT_USER, pass: DEFAULT_PASS };
+            return {
+                userLabel: DEFAULT_USER_LABEL,
+                userHash: DEFAULT_USER_HASH,
+                passHash: DEFAULT_PASS_HASH
+            };
+        }
+
+        function getLockoutState() {
+            try {
+                const raw = localStorage.getItem(LOCKOUT_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch {}
+            return { attempts: 0, lockedUntil: 0 };
+        }
+
+        function saveLockoutState(state) {
+            try {
+                localStorage.setItem(LOCKOUT_KEY, JSON.stringify(state));
+            } catch {}
+        }
+
+        function updateLockoutUI() {
+            const state = getLockoutState();
+            const msgEl = document.getElementById("loginLockMsg");
+            const btnEl = document.getElementById("adminLoginSubmitBtn");
+            const now = Date.now();
+            if (state.lockedUntil && now < state.lockedUntil) {
+                const secs = Math.ceil((state.lockedUntil - now) / 1000);
+                msgEl.textContent = `Demasiados intentos fallidos. Reintentá en ${secs}s.`;
+                msgEl.classList.remove("hidden");
+                btnEl.disabled = true;
+                btnEl.classList.add("opacity-50", "cursor-not-allowed");
+                return true;
+            } else {
+                msgEl.classList.add("hidden");
+                btnEl.disabled = false;
+                btnEl.classList.remove("opacity-50", "cursor-not-allowed");
+                return false;
+            }
+        }
+
+        function generateCaptcha() {
+            const canvas = document.getElementById("captchaCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let code = "";
+            for (let i = 0; i < 5; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            currentCaptchaCode = code;
+
+            ctx.fillStyle = "#0F172A";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Noise lines
+            for (let i = 0; i < 6; i++) {
+                ctx.strokeStyle = i % 2 === 0 ? "rgba(197, 168, 122, 0.45)" : "rgba(148, 163, 184, 0.3)";
+                ctx.lineWidth = 1.3;
+                ctx.beginPath();
+                ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                ctx.stroke();
+            }
+
+            // Noise dots
+            for (let i = 0; i < 28; i++) {
+                ctx.fillStyle = "rgba(222, 201, 164, 0.35)";
+                ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2);
+            }
+
+            // Distorted characters
+            ctx.textBaseline = "middle";
+            for (let i = 0; i < code.length; i++) {
+                ctx.save();
+                const x = 22 + i * 26;
+                const y = canvas.height / 2 + (Math.random() * 6 - 3);
+                const angle = (Math.random() * 0.45) - 0.22;
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.font = "bold 20px 'Plus Jakarta Sans', monospace";
+                ctx.fillStyle = i % 2 === 0 ? "#F8FAFC" : "#DEC9A4";
+                ctx.fillText(code[i], -7, 0);
+                ctx.restore();
+            }
+
+            const capInput = document.getElementById("captchaInput");
+            if (capInput) capInput.value = "";
         }
 
         function togglePasswordVisibility(inputId, btn) {
@@ -1636,6 +1744,8 @@
             const passInput = document.getElementById("adminPassInput");
             passInput.value = "";
             passInput.type = "password";
+            generateCaptcha();
+            updateLockoutUI();
             document.getElementById("loginModal").classList.remove("hidden");
             setTimeout(() => document.getElementById("adminUserInput").focus(), 100);
             lucide.createIcons();
@@ -1645,13 +1755,29 @@
             document.getElementById("loginModal").classList.add("hidden");
         }
 
-        function handleAdminLogin(e) {
+        async function handleAdminLogin(e) {
             e.preventDefault();
-            const user = document.getElementById("adminUserInput").value.trim();
+            if (updateLockoutUI()) return;
+
+            const user = document.getElementById("adminUserInput").value.trim().toLowerCase();
             const pass = document.getElementById("adminPassInput").value;
+            const captchaVal = document.getElementById("captchaInput").value.trim().toUpperCase();
+
+            if (!captchaVal || captchaVal !== currentCaptchaCode) {
+                showToast("El código de seguridad no coincide", "error");
+                generateCaptcha();
+                document.getElementById("captchaInput").focus();
+                return;
+            }
+
+            const [userHash, passHash] = await Promise.all([
+                sha256Hex(user),
+                sha256Hex(pass)
+            ]);
             const creds = getSavedCredentials();
 
-            if (user.toLowerCase() === creds.user.toLowerCase() && pass === creds.pass) {
+            if (userHash === creds.userHash && passHash === creds.passHash) {
+                saveLockoutState({ attempts: 0, lockedUntil: 0 });
                 isAdmin = true;
                 sessionStorage.setItem(SESSION_KEY, "true");
                 closeLoginModal();
@@ -1659,7 +1785,17 @@
                 renderVehicles();
                 showToast("Modo Administrador activado", "success");
             } else {
-                showToast("Usuario o contraseña incorrectos", "error");
+                const state = getLockoutState();
+                const attempts = (state.attempts || 0) + 1;
+                if (attempts >= 5) {
+                    saveLockoutState({ attempts: 0, lockedUntil: Date.now() + 60000 });
+                    updateLockoutUI();
+                    showToast("Bloqueado 60 segundos por intentos fallidos", "error");
+                } else {
+                    saveLockoutState({ attempts, lockedUntil: 0 });
+                    showToast(`Credenciales incorrectas (intento ${attempts}/5)`, "error");
+                }
+                generateCaptcha();
                 document.getElementById("adminPassInput").value = "";
                 document.getElementById("adminPassInput").focus();
             }
@@ -1676,7 +1812,7 @@
         function openChangePinModal() {
             if (!isAdmin) return;
             const creds = getSavedCredentials();
-            document.getElementById("newUserInput").value = creds.user;
+            document.getElementById("newUserInput").value = creds.userLabel || "";
             document.getElementById("newPinInput").value = "";
             document.getElementById("confirmPinInput").value = "";
             document.getElementById("changePinModal").classList.remove("hidden");
@@ -1686,7 +1822,7 @@
             document.getElementById("changePinModal").classList.add("hidden");
         }
 
-        function handleChangePin(e) {
+        async function handleChangePin(e) {
             e.preventDefault();
             const newUser = document.getElementById("newUserInput").value.trim();
             const p1 = document.getElementById("newPinInput").value;
@@ -1699,7 +1835,15 @@
                 showToast("Las contraseñas no coinciden", "error");
                 return;
             }
-            localStorage.setItem(AUTH_KEY, JSON.stringify({ user: newUser, pass: p1 }));
+            const [userHash, passHash] = await Promise.all([
+                sha256Hex(newUser.toLowerCase()),
+                sha256Hex(p1)
+            ]);
+            localStorage.setItem(AUTH_KEY, JSON.stringify({
+                userLabel: newUser,
+                userHash,
+                passHash
+            }));
             closeChangePinModal();
             showToast("Usuario y contraseña actualizados", "success");
         }
