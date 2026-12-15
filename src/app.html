@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYA - Automotores Bendy | Usados Seleccionados en Lomas de Zamora</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#090E1A',
+                            900: '#0F172A',
+                            800: '#131C2E',
+                            700: '#1E293B',
+                        },
+                        gold: {
+                            300: '#DEC9A4',
+                            400: '#D2B98E',
+                            500: '#C5A87A',
+                            600: '#B0905E',
+                            700: '#8F7245',
+                        },
+                        wa: {
+                            600: '#16A34A',
+                            700: '#15803D',
+                            800: '#166534',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        select.clean-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1rem;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle radial studio glow for Navy Hero */
+        .hero-radial {
+            background: radial-gradient(circle at 75% 20%, rgba(197, 168, 122, 0.11) 0%, rgba(19, 28, 46, 0.6) 45%, #0F172A 100%);
+        }
+
+        /* ================================================================= */
+        /* CINEMATIC SHOWROOM CURTAIN & ENTRANCE ANIMATIONS                  */
+        /* ================================================================= */
+        #showroomOverlay {
+            clip-path: inset(100% 0 0 0);
+            opacity: 0;
+            pointer-events: none;
+            transition: clip-path 0.65s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.35s ease;
+        }
+        #showroomOverlay.is-open {
+            clip-path: inset(0 0 0 0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Ken Burns subtle settle on showroom hero image */
+        @keyframes kenBurnsSettle {
+            0% {
+                transform: scale(1.03);
+                filter: brightness(0.92);
+            }
+            100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+        }
+        .ken-burns-active {
+            animation: kenBurnsSettle 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Photo directional crossfade */
+        @keyframes photoFadeIn {
+            0% {
+                opacity: 0;
+                transform: scale(1.03);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .photo-fade-in {
+            animation: photoFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Staggered editorial entrance */
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #showroomOverlay.is-open .stagger-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #showroomOverlay.is-open .stagger-delay-1 { transition-delay: 0.16s; }
+        #showroomOverlay.is-open .stagger-delay-2 { transition-delay: 0.26s; }
+        #showroomOverlay.is-open .stagger-delay-3 { transition-delay: 0.36s; }
+        #showroomOverlay.is-open .stagger-delay-4 { transition-delay: 0.46s; }
+
+        /* Scroll-revealed sections inside showroom */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 3D Perspective Stage & Studio Light Sheen */
+        .hero-3d-wrapper {
+            perspective: 1400px;
+        }
+        .hero-3d-stage {
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out;
+            will-change: transform;
+        }
+        #studioSheen {
+            background: radial-gradient(circle 420px at var(--mx, 50%) var(--my, 50%), rgba(197, 168, 122, 0.15), transparent 70%);
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-navy-900 selection:text-gold-400">
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[95] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- ADMIN MANAGEMENT BAR (VISIBLE ONLY WHEN AUTHENTICATED)                -->
+    <!-- ===================================================================== -->
+    <div id="adminBar" class="hidden bg-navy-950 text-white border-b border-gold-500/40 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-gold-500/20 text-gold-400 border border-gold-500/30">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                </span>
+                <span class="text-xs sm:text-sm font-semibold tracking-tight text-white">Modo Administrador Activo</span>
+                <span class="hidden md:inline text-xs text-gold-400">· Gestión de inventario</span>
+            </div>
+
+            <div class="flex items-center flex-wrap gap-2">
+                <button onclick="openVehicleFormModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-600 text-navy-950 text-xs font-bold transition">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Cargar Vehículo</span>
+                </button>
+                <button onclick="syncDrivePhotos(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-medium border border-gold-500/40 transition">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span>Sincronizar Drive</span>
+                </button>
+                <button onclick="openChangePinModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span>Cambiar PIN</span>
+                </button>
+                <button onclick="exportCatalogJSON()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span>Exportar Respaldo JSON</span>
+                </button>
+                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
+                    <i data-lucide="upload" class="w-3.5 h-3.5 text-gold-400"></i>
+                    <span>Importar JSON</span>
+                    <input type="file" accept=".json" onchange="importCatalogJSON(event)" class="hidden">
+                </label>
+                <button onclick="logoutAdmin()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    <span>Salir a Vista Cliente</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOP INFO BAR (LOCATION, HOURS & DIRECT WHATSAPP)                      -->
+    <!-- ===================================================================== -->
+    <div class="bg-navy-950 border-b border-white/10 text-xs text-slate-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+                <span class="inline-flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-500"></i>
+                    <span>Lomas de Zamora, Buenos Aires</span>
+                </span>
+                <span class="hidden sm:inline-flex items-center gap-1.5">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-500"></i>
+                    <span>Lun a Vie 9:30 a 18:30 · Sáb 9:30 a 14:00</span>
+                </span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/5491123290769" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-200 hover:text-gold-400 font-medium tabular-nums transition">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-gold-500"></i>
+                    <span>+54 9 11 2329-0769</span>
+                </a>
+                <button id="topAdminBtn" onclick="openLoginModal()" title="Acceso Administrador" class="inline-flex items-center gap-1 text-slate-400 hover:text-white transition">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY CORPORATE NAVY NAVBAR WITH INTEGRATED MYA SVG LOGO             -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 sm:h-20 py-2">
+                <!-- Corporate Logo (Compact Horizontal Version) -->
+                <a href="#inicio" onclick="resetFilters()" class="flex items-center gap-3.5 group">
+                    <!-- High-Precision Vector Shield Emblem -->
+                    <div class="w-12 h-11 sm:w-14 sm:h-12 flex-shrink-0">
+                        <svg viewBox="0 0 180 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Escudo MYA Automotores Bendy">
+                            <!-- Left Geometric Wings -->
+                            <path d="M51 54 L12 36 L23 52 L53 64 Z" fill="#FFFFFF"/>
+                            <path d="M53 68 L22 57 L30 71 L56 78 Z" fill="#C5A87A"/>
+                            <path d="M57 82 L33 75 L41 88 L61 92 Z" fill="#C5A87A"/>
+                            <!-- Right Geometric Wings -->
+                            <path d="M129 54 L168 36 L157 52 L127 64 Z" fill="#FFFFFF"/>
+                            <path d="M127 68 L158 57 L150 71 L124 78 Z" fill="#C5A87A"/>
+                            <path d="M123 82 L147 75 L139 88 L119 92 Z" fill="#C5A87A"/>
+                            <!-- Outer White Shield -->
+                            <path d="M90 12 C110 12 128 19 138 25 C135 76 122 108 90 128 C58 108 45 76 42 25 C52 19 70 12 90 12 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
+                            <!-- Inner Champagne Gold Double Fillet -->
+                            <path d="M90 21 C106 21 121 26 129 31 C126 74 115 101 90 118 C65 101 54 74 51 31 C59 26 74 21 90 21 Z" fill="none" stroke="#C5A87A" stroke-width="2.6" stroke-linejoin="round"/>
+                            <!-- Intertwined Geometric MYA Monogram -->
+                            <path d="M62 94 L72 44 L86 64 L100 44 L118 94" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M77 44 L90 66 L103 44" stroke="#C5A87A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M90 66 L80 94" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round"/>
+                            <path d="M96 77 H112" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="leading-none">
+                        <span class="block font-display text-lg sm:text-xl font-extrabold tracking-[0.14em] text-white">
+                            MYA
+                        </span>
+                        <span class="block font-display text-[10px] sm:text-[11px] font-bold tracking-[0.18em] text-gold-500 mt-1">
+                            AUTOMOTORES BENDY
+                        </span>
+                        <span class="hidden sm:block text-[9px] tracking-[0.22em] text-slate-400 mt-1 uppercase">
+                            Lomas de Zamora
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#catalogo" class="hover:text-gold-400 transition">Catálogo</a>
+                    <a href="#proceso" class="hover:text-gold-400 transition">Cómo trabajamos</a>
+                    <a href="#ubicacion" class="hover:text-gold-400 transition">Ubicación</a>
+                </nav>
+
+                <!-- Direct Call & Sober WhatsApp Buttons -->
+                <div class="flex items-center gap-2">
+                    <a href="tel:+5491123290769"
+                       class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-gold-500/30 text-white text-xs sm:text-sm font-semibold transition">
+                        <i data-lucide="phone-call" class="w-4 h-4 text-gold-400"></i>
+                        <span>Llamar</span>
+                    </a>
+                    <a href="https://wa.me/5491123290769?text=Hola%20MYA%20Automotores%20Bendy%2C%20quisiera%20hacer%20una%20consulta%20sobre%20un%20veh%C3%ADculo."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-wa-700 hover:bg-wa-800 text-white text-xs sm:text-sm font-semibold transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CORPORATE NAVY HERO + FLOATING INTEGRATED SEARCH BAR                  -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="bg-navy-900 hero-radial text-white pt-12 pb-20 sm:pt-16 sm:pb-24 px-4 sm:px-6 lg:px-8 relative border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wide mb-5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
+                        <span>Concesionaria en Lomas de Zamora</span>
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-white leading-[1.12]">
+                        Usados seleccionados con <span class="text-gold-400">documentación garantizada</span>
+                    </h1>
+                    <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Compramos, vendemos, permutamos y financiamos en pesos en Lomas de Zamora. Unidades revisadas y listas para transferir sin sorpresas.
+                    </p>
+                </div>
+
+                <!-- Subtle Watermark Emblem on Desktop -->
+                <div class="hidden lg:block w-36 h-28 opacity-20 flex-shrink-0 select-none pointer-events-none">
+                    <svg viewBox="0 0 180 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M51 54 L12 36 L23 52 L53 64 Z" fill="#FFFFFF"/>
+                        <path d="M53 68 L22 57 L30 71 L56 78 Z" fill="#C5A87A"/>
+                        <path d="M57 82 L33 75 L41 88 L61 92 Z" fill="#C5A87A"/>
+                        <path d="M129 54 L168 36 L157 52 L127 64 Z" fill="#FFFFFF"/>
+                        <path d="M127 68 L158 57 L150 71 L124 78 Z" fill="#C5A87A"/>
+                        <path d="M123 82 L147 75 L139 88 L119 92 Z" fill="#C5A87A"/>
+                        <path d="M90 12 C110 12 128 19 138 25 C135 76 122 108 90 128 C58 108 45 76 42 25 C52 19 70 12 90 12 Z" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
+                        <path d="M90 21 C106 21 121 26 129 31 C126 74 115 101 90 118 C65 101 54 74 51 31 C59 26 74 21 90 21 Z" stroke="#C5A87A" stroke-width="2.6" stroke-linejoin="round"/>
+                        <path d="M62 94 L72 44 L86 64 L100 44 L118 94" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M90 66 L80 94" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round"/>
+                        <path d="M96 77 H112" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Integrated Search & Filter Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-lg shadow-navy-900/5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+                <!-- Keyword Search -->
+                <div class="lg:col-span-4 relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input type="text" id="filterSearch" oninput="applyFilters()"
+                           placeholder="Buscar por marca, modelo o versión..."
+                           class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-gold-500 transition">
+                </div>
+
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <select id="filterBrand" onchange="applyFilters()"
+                            class="clean-select w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:bg-white focus:outline-none focus:border-gold-500 transition">
+                        <option value="">Todas las marcas</option>
+                    </select>
+                </div>
+
+                <!-- Min Year -->
+                <div class="lg:col-span-2">
+                    <select id="filterMinYear" onchange="applyFilters()"
+                            class="clean-select w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:bg-white focus:outline-none focus:border-gold-500 transition">
+                        <option value="">Año mínimo</option>
+                    </select>
+                </div>
+
+                <!-- Currency -->
+                <div class="lg:col-span-2">
+                    <select id="filterCurrency" onchange="applyFilters()"
+                            class="clean-select w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:bg-white focus:outline-none focus:border-gold-500 transition">
+                        <option value="">Moneda (Todas)</option>
+                        <option value="ARS">Pesos (ARS)</option>
+                        <option value="USD">Dólares (USD)</option>
+                    </select>
+                </div>
+
+                <!-- Sort -->
+                <div class="lg:col-span-2">
+                    <select id="filterSort" onchange="applyFilters()"
+                            class="clean-select w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 focus:bg-white focus:outline-none focus:border-gold-500 transition">
+                        <option value="default">Ordenar: Recientes</option>
+                        <option value="price_asc">Menor precio</option>
+                        <option value="price_desc">Mayor precio</option>
+                        <option value="year_desc">Año más reciente</option>
+                        <option value="km_asc">Menor kilometraje</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Results Summary & Clear -->
+            <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <span id="resultsCount" class="font-medium">Mostrando unidades disponibles</span>
+                <button id="clearFiltersBtn" onclick="resetFilters()" class="hidden text-navy-900 hover:text-gold-600 font-semibold inline-flex items-center gap-1 transition">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Limpiar filtros
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3 TRUST PILLARS WITH CHAMPAGNE GOLD ICONS                             -->
+    <!-- ===================================================================== -->
+    <section class="bg-white border-b border-slate-200 mt-10 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-500 flex items-center justify-center flex-shrink-0 border border-gold-500/20">
+                    <i data-lucide="wrench" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-navy-900">Inspección mecánica</h2>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Control estructural y mecánico previo en cada unidad antes de salir a la venta.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-500 flex items-center justify-center flex-shrink-0 border border-gold-500/20">
+                    <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-navy-900">Documentación al día lista para transferir</h2>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Informe de dominio, libre de deudas y verificación policial garantizados.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-500 flex items-center justify-center flex-shrink-0 border border-gold-500/20">
+                    <i data-lucide="repeat" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-navy-900">Financiación en pesos y toma de usados</h2>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Tomamos tu vehículo al valor real de mercado y financiamos el saldo en cuotas fijas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VEHICLES CATALOG GRID                                                 -->
+    <!-- ===================================================================== -->
+    <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-gold-600">Stock seleccionado</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 tracking-tight mt-1">Catálogo disponible</h2>
+            </div>
+            <p class="text-sm text-slate-500">Hacé clic en cualquier vehículo para ingresar a su presentación completa.</p>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 px-6 rounded-2xl bg-white border border-slate-200">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-slate-50 border border-slate-200 text-gold-600 flex items-center justify-center">
+                <i data-lucide="car" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-navy-900">No encontramos vehículos con esos filtros</h3>
+            <p class="text-sm text-slate-500 mt-1">Probá ajustando la búsqueda o limpiando los filtros seleccionados.</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition">
+                Ver todo el catálogo
+            </button>
+        </div>
+
+        <!-- 3-Column Responsive Grid -->
+        <div id="vehiclesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Injected via JS -->
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- HOW WE WORK (3 CLEAR STEPS)                                           -->
+    <!-- ===================================================================== -->
+    <section id="proceso" class="bg-white border-t border-slate-200 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-gold-600">Transparencia</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-navy-900 tracking-tight mt-1">Cómo trabajamos</h2>
+                <p class="text-sm text-slate-600 mt-2">Un proceso claro, directo y acompañado de principio a fin en nuestra concesionaria.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-navy-900 text-gold-400 text-xs font-bold tabular-nums mb-4 border border-gold-500/20">01</span>
+                    <h3 class="text-base font-bold text-navy-900">Elegí tu vehículo</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Revisá fotos reales, kilometraje y ficha técnica completa de cada unidad publicada en nuestro catálogo.
+                    </p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-navy-900 text-gold-400 text-xs font-bold tabular-nums mb-4 border border-gold-500/20">02</span>
+                    <h3 class="text-base font-bold text-navy-900">Visitá la unidad en Lomas de Zamora</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Coordiná por WhatsApp para ver el vehículo en persona, revisarlo con tu mecánico y tasar tu permuta.
+                    </p>
+                </div>
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-navy-900 text-gold-400 text-xs font-bold tabular-nums mb-4 border border-gold-500/20">03</span>
+                    <h3 class="text-base font-bold text-navy-900">Transferencia garantizada</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Gestionamos toda la documentación registral con informes al día para que retires tu auto con total tranquilidad.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CORPORATE NAVY FOOTER WITH FULL STACKED MYA LOGO                      -->
+    <!-- ===================================================================== -->
+    <footer id="ubicacion" class="bg-navy-900 text-slate-300 border-t border-gold-500/25 pt-14 pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10 items-center">
+                <!-- Full Stacked Corporate Logo (Exact Match to Reference) -->
+                <div class="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left">
+                    <div class="flex flex-col items-center">
+                        <div class="w-24 h-20">
+                            <svg viewBox="0 0 180 140" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MYA Automotores Bendy">
+                                <path d="M51 54 L12 36 L23 52 L53 64 Z" fill="#FFFFFF"/>
+                                <path d="M53 68 L22 57 L30 71 L56 78 Z" fill="#C5A87A"/>
+                                <path d="M57 82 L33 75 L41 88 L61 92 Z" fill="#C5A87A"/>
+                                <path d="M129 54 L168 36 L157 52 L127 64 Z" fill="#FFFFFF"/>
+                                <path d="M127 68 L158 57 L150 71 L124 78 Z" fill="#C5A87A"/>
+                                <path d="M123 82 L147 75 L139 88 L119 92 Z" fill="#C5A87A"/>
+                                <path d="M90 12 C110 12 128 19 138 25 C135 76 122 108 90 128 C58 108 45 76 42 25 C52 19 70 12 90 12 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
+                                <path d="M90 21 C106 21 121 26 129 31 C126 74 115 101 90 118 C65 101 54 74 51 31 C59 26 74 21 90 21 Z" fill="none" stroke="#C5A87A" stroke-width="2.6" stroke-linejoin="round"/>
+                                <path d="M62 94 L72 44 L86 64 L100 44 L118 94" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M77 44 L90 66 L103 44" stroke="#C5A87A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M90 66 L80 94" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round"/>
+                                <path d="M96 77 H112" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="font-display text-3xl font-extrabold tracking-[0.16em] text-white mt-2 leading-none">MYA</span>
+                        <span class="font-display text-xs font-bold tracking-[0.2em] text-gold-500 mt-1.5">AUTOMOTORES BENDY</span>
+                        <div class="w-40 h-px bg-gradient-to-r from-transparent via-gold-500 to-transparent my-2.5"></div>
+                        <span class="text-[10px] tracking-[0.24em] text-slate-300 uppercase">• Lomas de Zamora •</span>
+                    </div>
+                </div>
+
+                <!-- Location & Contact -->
+                <div class="md:col-span-4 space-y-3 text-sm">
+                    <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-gold-500 mb-3">Contacto y Ubicación</h4>
+                    <p class="flex items-center gap-2.5">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-gold-500 flex-shrink-0"></i>
+                        <span>Lomas de Zamora, Provincia de Buenos Aires</span>
+                    </p>
+                    <p class="flex items-center gap-2.5">
+                        <i data-lucide="phone" class="w-4 h-4 text-gold-500 flex-shrink-0"></i>
+                        <a href="tel:+5491123290769" class="hover:text-white font-medium tabular-nums transition">+54 9 11 2329-0769</a>
+                    </p>
+                    <p class="flex items-center gap-2.5">
+                        <i data-lucide="instagram" class="w-4 h-4 text-gold-500 flex-shrink-0"></i>
+                        <span>@myaconductores</span>
+                    </p>
+                    <p class="flex items-center gap-2.5">
+                        <i data-lucide="clock" class="w-4 h-4 text-gold-500 flex-shrink-0"></i>
+                        <span>Lun a Vie 9:30 a 18:30 · Sáb 9:30 a 14:00</span>
+                    </p>
+                </div>
+
+                <!-- Direct Call & WhatsApp CTAs -->
+                <div class="md:col-span-3 flex flex-col items-start md:items-end gap-2.5">
+                    <a href="https://wa.me/5491123290769?text=Hola%20MYA%20Automotores%20Bendy%2C%20quiero%20coordinar%20una%20visita%20en%20Lomas%20de%20Zamora."
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-wa-700 hover:bg-wa-800 text-white text-sm font-semibold transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Consultar por WhatsApp</span>
+                    </a>
+                    <a href="tel:+5491123290769"
+                       class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-gold-500/30 text-white text-sm font-semibold transition">
+                        <i data-lucide="phone-call" class="w-4 h-4 text-gold-400"></i>
+                        <span>Llamar ahora</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+                <p>© 2026 MYA Automotores Bendy. Todos los derechos reservados.</p>
+                <button id="footerAdminBtn" onclick="openLoginModal()" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-gold-400 font-medium transition">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span>Acceso Administrador</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- SOBER FLOATING WHATSAPP BUTTON                                        -->
+    <!-- ===================================================================== -->
+    <a href="https://wa.me/5491123290769?text=Hola%20MYA%20Automotores%20Bendy%2C%20quisiera%20hacer%20una%20consulta."
+       target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp"
+       class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-wa-700 hover:bg-wa-800 text-white shadow-xl shadow-navy-900/20 flex items-center justify-center transition-transform hover:scale-105">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+
+    <!-- ===================================================================== -->
+    <!-- CINEMATIC FULL-SCREEN SHOWROOM DETAIL VIEW                            -->
+    <!-- ===================================================================== -->
+    <div id="showroomOverlay" class="fixed inset-0 z-[70] bg-white overflow-y-auto overflow-x-hidden">
+        <!-- Sticky Showroom Top Bar -->
+        <div class="sticky top-0 z-30 bg-navy-900/95 backdrop-blur-md border-b border-gold-500/20 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+                <button onclick="closeShowroom()" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-200 hover:text-gold-400 transition group">
+                    <span class="w-8 h-8 rounded-lg bg-white/10 group-hover:bg-white/15 flex items-center justify-center transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </span>
+                    <span>Volver al catálogo</span>
+                </button>
+
+                <!-- Mini Shield + Summary -->
+                <div class="hidden md:flex items-center gap-3 text-sm">
+                    <svg viewBox="0 0 180 140" class="w-7 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M90 12 C110 12 128 19 138 25 C135 76 122 108 90 128 C58 108 45 76 42 25 C52 19 70 12 90 12 Z" stroke="#FFFFFF" stroke-width="7"/>
+                        <path d="M90 22 C106 22 120 27 128 32 C125 74 114 100 90 116 C66 100 55 74 52 32 C60 27 74 22 90 22 Z" stroke="#C5A87A" stroke-width="4"/>
+                    </svg>
+                    <span id="stickySummaryTitle" class="font-display font-bold text-white">Vehículo</span>
+                    <span class="text-gold-500">·</span>
+                    <span id="stickySummaryPrice" class="font-display font-extrabold text-gold-400 tabular-nums">$0</span>
+                </div>
+
+                <a id="stickyWaBtn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-wa-700 hover:bg-wa-800 text-white text-xs sm:text-sm font-semibold transition">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Consultar por WhatsApp</span>
+                    <span class="sm:hidden">WhatsApp</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Dark-Navy Cinematic Hero Stage (2-Column Efficient Layout) -->
+        <section class="bg-navy-900 hero-radial text-white py-6 sm:py-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden border-b border-gold-500/20">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                    <!-- LEFT COLUMN: Compact Photo Gallery + Thumbnails -->
+                    <div class="lg:col-span-7">
+                        <div class="hero-3d-wrapper">
+                            <div id="hero3dStage" class="hero-3d-stage relative rounded-2xl overflow-hidden bg-navy-950 border border-gold-500/20 shadow-2xl">
+                                <div class="relative aspect-[4/3] sm:aspect-[16/11] max-h-[470px] w-full overflow-hidden flex items-center justify-center bg-navy-950">
+                                    <!-- Blurred ambient background to eliminate black bars on vertical photos -->
+                                    <img id="srBgBlur" src="" alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-45">
+                                    <div class="pointer-events-none absolute inset-0 bg-navy-950/35"></div>
+                                    <img id="srMainImg" src="" alt="Vehículo" class="relative z-10 max-w-full max-h-full w-auto h-auto object-contain shadow-2xl will-change-transform">
+                                    <!-- Soft Studio Light Sheen -->
+                                    <div id="studioSheen" class="pointer-events-none absolute inset-0 opacity-0"></div>
+                                    <!-- Subtle bottom vignette -->
+                                    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-navy-950/75 to-transparent"></div>
+
+                                    <!-- Gallery Arrows -->
+                                    <button onclick="prevShowroomPhoto()" aria-label="Foto anterior"
+                                            class="z-20 absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-navy-900 shadow-lg flex items-center justify-center transition">
+                                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                                    </button>
+                                    <button onclick="nextShowroomPhoto()" aria-label="Foto siguiente"
+                                            class="z-20 absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-navy-900 shadow-lg flex items-center justify-center transition">
+                                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                    </button>
+
+                                    <!-- Photo Counter -->
+                                    <div class="z-20 absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-navy-900/85 backdrop-blur-sm border border-gold-500/30 text-xs font-semibold text-white tabular-nums">
+                                        <span id="srPhotoCounter">1 / 1</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thumbnail Filmstrip -->
+                        <div id="srThumbnails" class="mt-3 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: Vehicle Info, Price, Quick Specs & Direct CTAs -->
+                    <div class="lg:col-span-5 bg-navy-950/60 backdrop-blur-sm border border-gold-500/20 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="stagger-item stagger-delay-1 flex flex-wrap items-center gap-2 mb-3">
+                                <span id="srBrandBadge" class="px-2.5 py-1 rounded-md bg-white/10 text-slate-200 text-xs font-semibold tracking-wider uppercase">Marca</span>
+                                <span id="srTagBadge" class="hidden px-2.5 py-1 rounded-md bg-gold-500/15 text-gold-400 border border-gold-500/30 text-xs font-semibold">Usado Seleccionado</span>
+                                <span id="srSoldBadge" class="hidden px-2.5 py-1 rounded-md bg-rose-600 text-white text-xs font-bold uppercase">Vendido</span>
+                            </div>
+
+                            <h1 id="srTitle" class="stagger-item stagger-delay-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+                                Vehículo
+                            </h1>
+                            <p id="srSubtitle" class="stagger-item stagger-delay-3 text-slate-300 text-sm mt-1.5">
+                                Año · Transmisión · Combustible · Color
+                            </p>
+                        </div>
+
+                        <!-- Price & Kilometers Box -->
+                        <div class="stagger-item stagger-delay-4 pt-4 border-t border-white/10">
+                            <span id="srOldPriceWrap" class="hidden block text-xs font-semibold text-slate-400 line-through tabular-nums mb-0.5">ANTES $ 0</span>
+                            <span class="block text-[11px] uppercase tracking-wider text-gold-400 font-semibold">Precio de contado</span>
+                            <span id="srPriceCounter" class="block font-display text-3xl sm:text-4xl font-extrabold text-white tabular-nums mt-0.5">$ 0</span>
+
+                            <div class="mt-4 grid grid-cols-2 gap-2.5">
+                                <div class="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10">
+                                    <span class="block text-[10px] uppercase tracking-wider text-slate-400">Kilometraje</span>
+                                    <span id="srKmCounter" class="block text-sm font-bold text-white tabular-nums mt-0.5">0 km</span>
+                                </div>
+                                <div class="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10">
+                                    <span class="block text-[10px] uppercase tracking-wider text-slate-400">Ubicación</span>
+                                    <span class="block text-sm font-bold text-white mt-0.5">Lomas de Zamora</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Direct Conversion CTAs -->
+                        <div class="pt-4 border-t border-white/10 space-y-2.5">
+                            <a id="srHeroWaBtn" href="#" target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-wa-700 hover:bg-wa-800 text-white text-sm font-semibold shadow-lg transition">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Consultar por WhatsApp</span>
+                            </a>
+                            <a href="tel:+5491123290769"
+                               class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-gold-500/30 text-white text-sm font-semibold transition">
+                                <i data-lucide="phone-call" class="w-4 h-4 text-gold-400"></i>
+                                <span>Llamar ahora</span>
+                            </a>
+                            <p class="text-[11px] text-slate-400 text-center pt-1">
+                                Financiación en pesos · Toma de usados · Listo para transferir
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clean Editorial White/Slate Body (Scroll-Revealed Sections) -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+            <!-- 1. Technical Specifications Grid -->
+            <section class="reveal-on-scroll">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="w-1 h-6 rounded-full bg-gold-500"></span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-navy-900 tracking-tight">Ficha técnica completa</h2>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="block text-xs text-slate-500">Marca</span>
+                        <span id="srSpecBrand" class="block text-sm font-bold text-navy-900 mt-1">-</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="block text-xs text-slate-500">Modelo</span>
+                        <span id="srSpecModel" class="block text-sm font-bold text-navy-900 mt-1">-</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="block text-xs text-slate-500">Año</span>
+                        <span id="srSpecYear" class="block text-sm font-bold text-navy-900 tabular-nums mt-1">-</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="block text-xs text-slate-500">Kilometraje</span>
+                        <span id="srSpecKm" class="block text-sm font-bold text-navy-900 tabular-nums mt-1">-</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="block text-xs text-slate-500">Transmisión</span>
+                        <span id="srSpecTrans" class="block text-sm font-bold text-navy-900 mt-1">-</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="block text-xs text-slate-500">Combustible</span>
+                        <span id="srSpecFuel" class="block text-sm font-bold text-navy-900 mt-1">-</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="block text-xs text-slate-500">Color</span>
+                        <span id="srSpecColor" class="block text-sm font-bold text-navy-900 mt-1">-</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <span class="block text-xs text-slate-500">Ubicación</span>
+                        <span class="block text-sm font-bold text-navy-900 mt-1">Lomas de Zamora</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Description & Verified Inspection Checklist -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Full Description -->
+                <div class="lg:col-span-7 reveal-on-scroll bg-white p-6 sm:p-8 rounded-2xl border border-slate-200">
+                    <h2 class="font-display text-xl font-bold text-navy-900 mb-4">Descripción detallada</h2>
+                    <p id="srDescription" class="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line"></p>
+                </div>
+
+                <!-- Inspection Checklist ("Estado verificado") -->
+                <div class="lg:col-span-5 reveal-on-scroll bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200">
+                    <div class="flex items-center gap-3 mb-5">
+                        <span class="w-10 h-10 rounded-xl bg-navy-900 text-gold-500 flex items-center justify-center border border-gold-500/20">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </span>
+                        <div>
+                            <h2 class="font-display text-lg font-bold text-navy-900 leading-none">Estado verificado</h2>
+                            <span class="text-xs text-slate-500">Control previo MYA Automotores Bendy</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 flex-shrink-0"></i>
+                            <span>Informe de dominio e inhibiciones limpio</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 flex-shrink-0"></i>
+                            <span>Libre de deudas de patentes e infracciones</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-wa-700 flex-shrink-0"></i>
+                            <span>Verificación policial y grabado de autopartes</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-wa-700 flex-shrink-0"></i>
+                            <span>Revisión mecánica y estructural aprobada</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-wa-700 flex-shrink-0"></i>
+                            <span>Apto para revisar con tu mecánico de confianza</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 3. Financing & Trade-In Banner -->
+            <section class="reveal-on-scroll bg-navy-900 text-white rounded-2xl p-6 sm:p-8 border border-gold-500/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-gold-400">MYA Automotores Bendy · @myaconductores</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold tracking-tight mt-1">Financiación en pesos y toma de usados</h2>
+                    <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                        Podés entregar tu vehículo actual en parte de pago y financiar el saldo en cuotas fijas en pesos. Coordiná una visita en Lomas de Zamora para recibir una cotización exacta.
+                    </p>
+                </div>
+                <div class="w-full md:w-auto flex flex-col sm:flex-row gap-2.5 flex-shrink-0">
+                    <a href="tel:+5491123290769"
+                       class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-gold-500/30 text-white text-sm font-semibold transition">
+                        <i data-lucide="phone-call" class="w-4 h-4 text-gold-400"></i>
+                        <span>Llamar</span>
+                    </a>
+                    <a id="srBottomWaBtn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-wa-700 hover:bg-wa-800 text-white text-sm font-semibold transition">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Consultar por WhatsApp</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: ADMIN LOGIN (PIN)                                              -->
+    <!-- ===================================================================== -->
+    <div id="loginModal" class="fixed inset-0 z-[80] hidden overflow-y-auto bg-navy-950/70 backdrop-blur-xs p-4">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white w-full max-w-sm rounded-2xl border border-slate-200 shadow-2xl p-6">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <h3 class="text-base font-bold text-navy-900 flex items-center gap-2">
+                        <i data-lucide="lock" class="w-4 h-4 text-gold-600"></i>
+                        <span>Acceso Administrador</span>
+                    </h3>
+                    <button onclick="closeLoginModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <form onsubmit="handleAdminLogin(event)" class="mt-4 space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">PIN de acceso</label>
+                        <input type="password" id="adminPinInput" required placeholder="••••"
+                               class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-navy-900 text-center text-lg font-bold tracking-widest focus:bg-white focus:outline-none focus:border-gold-500">
+                        <p class="text-[11px] text-slate-400 mt-2 text-center">PIN inicial: <span class="font-semibold text-navy-900">1234</span></p>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition">
+                        Ingresar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: ADD / EDIT VEHICLE (ADMIN ONLY)                                -->
+    <!-- ===================================================================== -->
+    <div id="vehicleFormModal" class="fixed inset-0 z-[80] hidden overflow-y-auto bg-navy-950/70 backdrop-blur-xs p-3 sm:p-6">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+                <div class="flex items-center justify-between px-6 py-4 bg-navy-900 text-white border-b border-gold-500/30">
+                    <h3 id="formModalTitle" class="font-display text-lg font-bold">Cargar vehículo</h3>
+                    <button onclick="closeVehicleFormModal()" class="p-1.5 rounded-lg text-slate-300 hover:text-white">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <form id="vehicleForm" onsubmit="handleSaveVehicle(event)" class="p-6 space-y-4">
+                    <input type="hidden" id="editVehicleId">
+
+                    <!-- Drag & Drop / File Picker Photo Upload -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Fotos del vehículo</label>
+                        <label id="dropZone"
+                               ondragover="event.preventDefault(); this.classList.add('border-gold-500','bg-slate-100')"
+                               ondragleave="this.classList.remove('border-gold-500','bg-slate-100')"
+                               ondrop="handleDropPhotos(event)"
+                               class="block cursor-pointer rounded-xl border-2 border-dashed border-slate-300 hover:border-gold-500 bg-slate-50 p-4 text-center transition">
+                            <div class="flex flex-col items-center">
+                                <i data-lucide="image-plus" class="w-6 h-6 text-gold-600 mb-1"></i>
+                                <span class="text-xs font-semibold text-navy-900">Arrastrá fotos o hacé clic para subir</span>
+                                <span class="text-[11px] text-slate-500 mt-0.5">Compresión automática para mantener el sitio rápido</span>
+                            </div>
+                            <input type="file" id="photoFileInput" accept="image/*" multiple onchange="handlePhotoFiles(event)" class="hidden">
+                        </label>
+                        <div id="formPhotoPreviews" class="hidden mt-3 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+                    </div>
+
+                    <!-- Brand & Model -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Marca *</label>
+                            <input type="text" id="inputBrand" required placeholder="Ej: Volkswagen"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 focus:bg-white focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Modelo y Versión *</label>
+                            <input type="text" id="inputModel" required placeholder="Ej: Gol Trend 1.6 MSI"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 focus:bg-white focus:outline-none focus:border-gold-500">
+                        </div>
+                    </div>
+
+                    <!-- Year, Km, Currency, Price -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Año *</label>
+                            <input type="number" id="inputYear" required min="1980" max="2027" placeholder="2020"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 tabular-nums focus:bg-white focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Kilómetros (0 = Consultar)</label>
+                            <input type="number" id="inputKm" required min="0" placeholder="52000"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 tabular-nums focus:bg-white focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Moneda *</label>
+                            <select id="inputCurrency" class="clean-select w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 focus:bg-white focus:outline-none focus:border-gold-500">
+                                <option value="ARS">ARS ($)</option>
+                                <option value="USD">USD (US$)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Precio actual *</label>
+                            <input type="number" id="inputPrice" required min="1" placeholder="15500000"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 tabular-nums focus:bg-white focus:outline-none focus:border-gold-500">
+                        </div>
+                    </div>
+
+                    <!-- Optional Previous Price & Category -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Precio anterior (opcional, para oferta)</label>
+                            <input type="number" id="inputOldPrice" min="0" placeholder="Ej: 16400000"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 tabular-nums focus:bg-white focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Categoría</label>
+                            <input type="text" id="inputCategory" placeholder="Ej: SUV, Hatchback, Utilitario"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 focus:bg-white focus:outline-none focus:border-gold-500">
+                        </div>
+                    </div>
+
+                    <!-- Transmission, Fuel, Color, Tag -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Transmisión *</label>
+                            <select id="inputTransmission" class="clean-select w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 focus:bg-white focus:outline-none focus:border-gold-500">
+                                <option value="Manual">Manual</option>
+                                <option value="Automática">Automática</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Combustible *</label>
+                            <select id="inputFuel" class="clean-select w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 focus:bg-white focus:outline-none focus:border-gold-500">
+                                <option value="Nafta">Nafta</option>
+                                <option value="Diésel">Diésel</option>
+                                <option value="Nafta / GNC">Nafta / GNC</option>
+                                <option value="Híbrido">Híbrido</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Color *</label>
+                            <input type="text" id="inputColor" required placeholder="Ej: Blanco"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 focus:bg-white focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Etiqueta</label>
+                            <input type="text" id="inputTag" placeholder="Ej: Verificado"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 focus:bg-white focus:outline-none focus:border-gold-500">
+                        </div>
+                    </div>
+
+                    <!-- Optional Google Drive Folder Name -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Carpeta en Google Drive (opcional)</label>
+                        <input type="text" id="inputDriveFolder" placeholder="Ej: Ford Ecosport 2014 (si se deja vacío, se busca automáticamente)"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 focus:bg-white focus:outline-none focus:border-gold-500">
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Descripción completa *</label>
+                        <textarea id="inputDescription" rows="3" required placeholder="Detalle del estado, equipamiento, servicios, documentación..."
+                                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 focus:bg-white focus:outline-none focus:border-gold-500"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-end gap-2.5">
+                        <button type="button" onclick="closeVehicleFormModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition">
+                            Guardar vehículo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: CHANGE ADMIN PIN                                               -->
+    <!-- ===================================================================== -->
+    <div id="changePinModal" class="fixed inset-0 z-[80] hidden overflow-y-auto bg-navy-950/70 backdrop-blur-xs p-4">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white w-full max-w-sm rounded-2xl border border-slate-200 shadow-2xl p-6">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <h3 class="text-base font-bold text-navy-900">Cambiar PIN Administrador</h3>
+                    <button onclick="closeChangePinModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <form onsubmit="handleChangePin(event)" class="mt-4 space-y-3.5">
+                    <input type="password" id="newPinInput" required minlength="4" placeholder="Nuevo PIN (mínimo 4 caracteres)"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 focus:bg-white focus:outline-none focus:border-gold-500">
+                    <input type="password" id="confirmPinInput" required minlength="4" placeholder="Confirmar nuevo PIN"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-navy-900 focus:bg-white focus:outline-none focus:border-gold-500">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition">
+                        Actualizar PIN
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL: DELETE CONFIRMATION (CUSTOM, NO NATIVE CONFIRM)                -->
+    <!-- ===================================================================== -->
+    <div id="deleteConfirmModal" class="fixed inset-0 z-[80] hidden overflow-y-auto bg-navy-950/70 backdrop-blur-xs p-4">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white w-full max-w-sm rounded-2xl border border-slate-200 shadow-2xl p-6">
+                <h3 class="text-base font-bold text-navy-900">Eliminar vehículo</h3>
+                <p id="deleteConfirmText" class="text-sm text-slate-600 mt-2">¿Querés eliminar esta unidad del catálogo?</p>
+                <div class="mt-5 flex items-center justify-end gap-2.5">
+                    <button onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition">
+                        Cancelar
+                    </button>
+                    <button onclick="confirmDeleteVehicle()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">
+                        Eliminar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Quick Photo Picker for Admin "Cambiar fotos" button -->
+    <input type="file" id="quickPhotoInput" accept="image/*" multiple onchange="handleQuickPhotoChange(event)" class="hidden">
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        const WHATSAPP_NUMBER = "5491123290769";
+        const DRIVE_API_URL = "https://script.google.com/macros/s/AKfycbxSoNfdkNJ4dJnXymr7fuSXzax6Fb7ZHZ3CPDrfIbIyN3Og625wYSONdBBz-9JYBZsO0g/exec";
+        const STORAGE_KEY = "mya_bendy_catalog_v2";
+        const PIN_KEY = "mya_bendy_pin_v3";
+        const SESSION_KEY = "mya_bendy_admin_session_v3";
+        const DEFAULT_PIN = "1234";
+
+        // 6 Real Vehicles from MYA Automotores Bendy (@myaconductores)
+        const DEFAULT_VEHICLES = [
+            {
+                id: "veh-ecosport-2014",
+                brand: "Ford",
+                model: "Ecosport 2.0 Titanium",
+                year: 2014,
+                km: 142000,
+                currency: "ARS",
+                price: 15500000,
+                precioAnterior: 16400000,
+                category: "SUV",
+                transmission: "Manual",
+                fuel: "Nafta",
+                color: "Champagne / Dorado",
+                tag: "¡OFERTA!",
+                sold: false,
+                images: [
+                    "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1400&q=85"
+                ],
+                description: "Ford Ecosport 2.0 Titanium 2014 con 142.000 km. Excelente estado, tope de gama. Oportunidad rebajada de $16.400.000 a $15.500.000."
+            },
+            {
+                id: "veh-civic-si-2008",
+                brand: "Honda",
+                model: "Civic Si",
+                year: 2008,
+                km: 205000,
+                currency: "USD",
+                price: 15000,
+                precioAnterior: null,
+                category: "Sedán Deportivo",
+                transmission: "Manual",
+                fuel: "Nafta",
+                color: "Gris Plata",
+                tag: "Deportivo",
+                sold: false,
+                images: [
+                    "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=85"
+                ],
+                description: "Honda Civic Si 2008, 205.000 km. Al día, listo para transferir. Andando todo perfectamente."
+            },
+            {
+                id: "veh-c3-2005",
+                brand: "Citroën",
+                model: "C3",
+                year: 2005,
+                km: 0,
+                currency: "ARS",
+                price: 7900000,
+                precioAnterior: null,
+                category: "Hatchback",
+                transmission: "Manual",
+                fuel: "Nafta",
+                color: "Gris Oscuro",
+                tag: "Listo para transferir",
+                sold: false,
+                images: [
+                    "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1400&q=85"
+                ],
+                description: "Citroën C3 modelo 2005. Documentación al día, listo para transferir."
+            },
+            {
+                id: "veh-gol-trend-2014",
+                brand: "Volkswagen",
+                model: "Gol Trend 1.6 Pack 1",
+                year: 2014,
+                km: 148000,
+                currency: "ARS",
+                price: 13300000,
+                precioAnterior: null,
+                category: "Hatchback",
+                transmission: "Manual",
+                fuel: "Nafta",
+                color: "Blanco",
+                tag: "Verificado",
+                sold: false,
+                images: [
+                    "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85"
+                ],
+                description: "Volkswagen Gol Trend 2014, motor 1.6 nafta, versión Pack 1, 148.000 km."
+            },
+            {
+                id: "veh-clio-2006",
+                brand: "Renault",
+                model: "Clio 1.2",
+                year: 2006,
+                km: 170000,
+                currency: "ARS",
+                price: 7500000,
+                precioAnterior: null,
+                category: "Hatchback",
+                transmission: "Manual",
+                fuel: "Nafta",
+                color: "Gris Plata",
+                tag: "Aire y Dirección",
+                sold: false,
+                images: [
+                    "https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=1400&q=85"
+                ],
+                description: "Renault Clio 2006 motor 1.2 nafta, 170.000 km. Cuenta con aire acondicionado y dirección asistida."
+            },
+            {
+                id: "veh-fiorino-2016",
+                brand: "Fiat",
+                model: "Fiorino GNC",
+                year: 2016,
+                km: 189000,
+                currency: "ARS",
+                price: 13800000,
+                precioAnterior: null,
+                category: "Utilitario",
+                transmission: "Manual",
+                fuel: "Nafta / GNC",
+                color: "Blanco",
+                tag: "2 Tubos GNC",
+                sold: false,
+                images: [
+                    "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1400&q=85"
+                ],
+                description: "Fiat Fiorino 2016 con 189.000 km. Equipada con 2 tubos de GNC ubicados abajo. Ideal para trabajo."
+            }
+        ];
+
+        // State
+        let vehicles = [];
+        let isAdmin = false;
+        let formPhotos = [];
+        let currentShowroomVehicle = null;
+        let currentShowroomPhotoIdx = 0;
+        let pendingDeleteId = null;
+        let quickPhotoVehicleId = null;
+        let scrollObserver = null;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            isAdmin = sessionStorage.getItem(SESSION_KEY) === "true";
+            loadVehicles();
+            populateFilterOptions();
+            updateAdminUI();
+            renderVehicles();
+            initShowroomInteractions();
+            lucide.createIcons();
+            syncDrivePhotos(false);
+        });
+
+        // Storage
+        function loadVehicles() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    vehicles = JSON.parse(raw);
+                } else {
+                    vehicles = [...DEFAULT_VEHICLES];
+                    saveVehicles();
+                }
+            } catch {
+                vehicles = [...DEFAULT_VEHICLES];
+            }
+        }
+
+        function saveVehicles() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(vehicles));
+            } catch {
+                showToast("Memoria del navegador llena. Exportá un respaldo JSON.", "error");
+            }
+        }
+
+        // Formatting
+        function formatPrice(price, currency) {
+            const num = (Number(price) || 0).toLocaleString("es-AR");
+            return currency === "USD" ? `USD ${num}` : `$${num}`;
+        }
+
+        function formatKm(km) {
+            const n = Number(km) || 0;
+            return n === 0 ? "Consultar km" : `${n.toLocaleString("es-AR")} km`;
+        }
+
+        // =====================================================================
+        // GOOGLE DRIVE AUTO-SYNC (APPS SCRIPT)
+        // =====================================================================
+        function normalizeText(str) {
+            return (str || "")
+                .toString()
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]+/g, " ")
+                .trim();
+        }
+
+        function findDriveImagesForVehicle(v, driveCatalog) {
+            const folderNames = Object.keys(driveCatalog);
+            if (folderNames.length === 0) return null;
+
+            const normFolders = folderNames.map(name => ({
+                original: name,
+                norm: normalizeText(name),
+                tokens: normalizeText(name).split(" ").filter(Boolean)
+            }));
+
+            // 1. Coincidencia exacta por carpeta configurada manualmente o ID
+            if (v.driveFolder) {
+                const target = normalizeText(v.driveFolder);
+                const exact = normFolders.find(f => f.norm === target);
+                if (exact && driveCatalog[exact.original]?.length) return driveCatalog[exact.original];
+            }
+            const byId = normFolders.find(f => f.norm === normalizeText(v.id));
+            if (byId && driveCatalog[byId.original]?.length) return driveCatalog[byId.original];
+
+            // 2. Coincidencia exacta por "Marca Modelo" o "Marca Modelo Año"
+            const brandModel = normalizeText(`${v.brand} ${v.model}`);
+            const brandModelYear = normalizeText(`${v.brand} ${v.model} ${v.year}`);
+            const exactTitle = normFolders.find(f => f.norm === brandModel || f.norm === brandModelYear);
+            if (exactTitle && driveCatalog[exactTitle.original]?.length) return driveCatalog[exactTitle.original];
+
+            // 3. Coincidencia flexible por palabras clave (marca, modelo, año)
+            const modelFirstWord = normalizeText(v.model).split(" ")[0] || "";
+            const brandNorm = normalizeText(v.brand);
+            const vehicleTokens = new Set(normalizeText(`${v.brand} ${v.model} ${v.year}`).split(" ").filter(Boolean));
+
+            let bestMatch = null;
+            let bestScore = 0;
+
+            for (const folder of normFolders) {
+                if (!driveCatalog[folder.original] || driveCatalog[folder.original].length === 0) continue;
+                let score = 0;
+                if (modelFirstWord && folder.tokens.includes(modelFirstWord)) score += 4;
+                if (brandNorm && folder.tokens.includes(brandNorm)) score += 2;
+                if (v.year && folder.tokens.includes(String(v.year))) score += 2;
+                for (const t of folder.tokens) {
+                    if (vehicleTokens.has(t)) score += 1;
+                }
+                if (score > bestScore && score >= 4) {
+                    bestScore = score;
+                    bestMatch = folder.original;
+                }
+            }
+
+            return bestMatch ? driveCatalog[bestMatch] : null;
+        }
+
+        async function syncDrivePhotos(manual = false) {
+            if (!DRIVE_API_URL) return;
+            try {
+                if (manual) showToast("Sincronizando fotos desde Google Drive...", "info");
+                const response = await fetch(DRIVE_API_URL, { cache: "no-store" });
+                if (!response.ok) throw new Error("Error de conexión con Apps Script");
+                const catalog = await response.json();
+                if (catalog.error) {
+                    if (manual) showToast("Drive: " + catalog.error, "error");
+                    return;
+                }
+
+                let updatedCount = 0;
+                vehicles.forEach(v => {
+                    const matchedImages = findDriveImagesForVehicle(v, catalog);
+                    if (matchedImages && matchedImages.length > 0) {
+                        const changed = JSON.stringify(v.images) !== JSON.stringify(matchedImages);
+                        if (changed) {
+                            v.images = matchedImages;
+                            updatedCount++;
+                        }
+                    }
+                });
+
+                if (updatedCount > 0) {
+                    saveVehicles();
+                    renderVehicles();
+                    if (currentShowroomVehicle) {
+                        const refreshed = vehicles.find(item => item.id === currentShowroomVehicle.id);
+                        if (refreshed) {
+                            currentShowroomVehicle = refreshed;
+                            currentShowroomPhotoIdx = 0;
+                            updateShowroomGallery(false);
+                        }
+                    }
+                    if (manual) showToast(`Fotos actualizadas en ${updatedCount} ${updatedCount === 1 ? "vehículo" : "vehículos"}`, "success");
+                } else if (manual) {
+                    showToast("Catálogo ya actualizado con Google Drive", "success");
+                }
+            } catch (err) {
+                console.error("Error al sincronizar Drive:", err);
+                if (manual) showToast("No se pudo conectar con Google Drive", "error");
+            }
+        }
+
+        // =====================================================================
+        // CINEMATIC SHOWROOM VIEW & ANIMATIONS
+        // =====================================================================
+        function initShowroomInteractions() {
+            const overlay = document.getElementById("showroomOverlay");
+            const stage = document.getElementById("hero3dStage");
+            const sheen = document.getElementById("studioSheen");
+            const mainImg = document.getElementById("srMainImg");
+
+            // 1. Subtle 3D Tilt & Studio Light Sheen on desktop
+            stage.addEventListener("mousemove", (e) => {
+                if (window.innerWidth < 768) return;
+                const rect = stage.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                const rotateY = (x - 0.5) * 4.5;
+                const rotateX = (0.5 - y) * 3.5;
+
+                stage.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                sheen.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+                sheen.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+                sheen.style.opacity = "1";
+            });
+
+            stage.addEventListener("mouseleave", () => {
+                stage.style.transform = "rotateX(0deg) rotateY(0deg)";
+                sheen.style.opacity = "0";
+            });
+
+            // 2. Scroll-linked subtle parallax (sin zoom para no recortar fotos)
+            overlay.addEventListener("scroll", () => {
+                if (!overlay.classList.contains("is-open")) return;
+                mainImg.style.transform = "";
+            }, { passive: true });
+
+            // 3. Keyboard navigation (Esc, Left, Right)
+            document.addEventListener("keydown", (e) => {
+                if (!overlay.classList.contains("is-open")) return;
+                if (e.key === "Escape") closeShowroom();
+                if (e.key === "ArrowRight") nextShowroomPhoto();
+                if (e.key === "ArrowLeft") prevShowroomPhoto();
+            });
+
+            // 4. IntersectionObserver for scroll-driven section reveals
+            scrollObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                    }
+                });
+            }, { root: overlay, threshold: 0.12 });
+        }
+
+        function animateCounter(el, targetValue, duration, formatter) {
+            const startTime = performance.now();
+            function tick(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                const current = Math.round(targetValue * eased);
+                el.textContent = formatter(current);
+                if (progress < 1) {
+                    requestAnimationFrame(tick);
+                }
+            }
+            requestAnimationFrame(tick);
+        }
+
+        function openShowroom(id) {
+            const v = vehicles.find(item => item.id === id);
+            if (!v) return;
+
+            currentShowroomVehicle = v;
+            currentShowroomPhotoIdx = 0;
+
+            const title = `${v.brand} ${v.model}`;
+            const priceFormatted = formatPrice(v.price, v.currency);
+            const waText = encodeURIComponent(`Hola MYA Automotores Bendy, consulto por el ${title} (${v.year}) publicado a ${priceFormatted}.`);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+            // Populate sticky header & CTAs
+            document.getElementById("stickySummaryTitle").textContent = `${title} (${v.year})`;
+            document.getElementById("stickySummaryPrice").textContent = priceFormatted;
+            document.getElementById("stickyWaBtn").href = waUrl;
+            document.getElementById("srHeroWaBtn").href = waUrl;
+            document.getElementById("srBottomWaBtn").href = waUrl;
+
+            // Populate Hero Header
+            document.getElementById("srBrandBadge").textContent = v.brand;
+            const tagEl = document.getElementById("srTagBadge");
+            if (v.tag && !v.sold) {
+                tagEl.textContent = v.tag;
+                tagEl.classList.remove("hidden");
+            } else {
+                tagEl.classList.add("hidden");
+            }
+            document.getElementById("srSoldBadge").classList.toggle("hidden", !v.sold);
+            document.getElementById("srTitle").textContent = title;
+            document.getElementById("srSubtitle").textContent = `${v.year} · ${v.transmission} · ${v.fuel} · ${v.color || "Consultar color"}`;
+
+            // Populate Specs & Description
+            document.getElementById("srSpecBrand").textContent = v.brand;
+            document.getElementById("srSpecModel").textContent = v.model;
+            document.getElementById("srSpecYear").textContent = v.year;
+            document.getElementById("srSpecKm").textContent = formatKm(v.km);
+            document.getElementById("srSpecTrans").textContent = v.transmission;
+            document.getElementById("srSpecFuel").textContent = v.fuel;
+            document.getElementById("srSpecColor").textContent = v.color || "Consultar";
+            document.getElementById("srDescription").textContent = v.description || "Consultanos por WhatsApp para recibir más detalles de esta unidad.";
+
+            // Reset scroll reveal states
+            const overlay = document.getElementById("showroomOverlay");
+            overlay.scrollTop = 0;
+            overlay.querySelectorAll(".reveal-on-scroll").forEach(el => {
+                el.classList.remove("is-visible");
+                scrollObserver.observe(el);
+            });
+
+            // Load gallery with Ken Burns entrance
+            updateShowroomGallery(true);
+
+            // Open curtain
+            document.body.style.overflow = "hidden";
+            overlay.classList.add("is-open");
+
+            // Previous price in Showroom (if applicable)
+            const oldPriceWrap = document.getElementById("srOldPriceWrap");
+            if (v.precioAnterior && Number(v.precioAnterior) > Number(v.price)) {
+                oldPriceWrap.textContent = `ANTES ${formatPrice(v.precioAnterior, v.currency)}`;
+                oldPriceWrap.classList.remove("hidden");
+            } else {
+                oldPriceWrap.classList.add("hidden");
+            }
+
+            // Trigger rolling number counters
+            setTimeout(() => {
+                const kmEl = document.getElementById("srKmCounter");
+                if (Number(v.km) > 0) {
+                    animateCounter(kmEl, Number(v.km), 950, (val) => formatKm(val));
+                } else {
+                    kmEl.textContent = "Consultar km";
+                }
+                animateCounter(
+                    document.getElementById("srPriceCounter"),
+                    Number(v.price) || 0,
+                    1050,
+                    (val) => formatPrice(val, v.currency)
+                );
+            }, 220);
+
+            lucide.createIcons();
+        }
+
+        function closeShowroom() {
+            const overlay = document.getElementById("showroomOverlay");
+            overlay.classList.remove("is-open");
+            document.body.style.overflow = "";
+        }
+
+        function updateShowroomGallery(isInitial = false) {
+            if (!currentShowroomVehicle) return;
+            const imgs = (currentShowroomVehicle.images && currentShowroomVehicle.images.length > 0)
+                ? currentShowroomVehicle.images
+                : ["https://placehold.co/1200x700/0F172A/C5A87A?text=MYA+Automotores+Bendy"];
+
+            const mainImg = document.getElementById("srMainImg");
+            mainImg.classList.remove("ken-burns-active", "photo-fade-in");
+            void mainImg.offsetWidth;
+
+            const currentSrc = imgs[currentShowroomPhotoIdx];
+            const bgBlur = document.getElementById("srBgBlur");
+            if (bgBlur) bgBlur.src = currentSrc;
+
+            mainImg.src = currentSrc;
+            mainImg.onerror = () => {
+                const fallback = "https://placehold.co/1200x700/0F172A/C5A87A?text=MYA+Automotores+Bendy";
+                mainImg.src = fallback;
+                if (bgBlur) bgBlur.src = fallback;
+            };
+            mainImg.style.transform = "";
+            mainImg.classList.add(isInitial ? "ken-burns-active" : "photo-fade-in");
+
+            document.getElementById("srPhotoCounter").textContent = `${currentShowroomPhotoIdx + 1} / ${imgs.length}`;
+
+            const thumbs = document.getElementById("srThumbnails");
+            thumbs.innerHTML = imgs.map((src, i) => `
+                <button onclick="selectShowroomPhoto(${i})"
+                        class="w-24 h-14 rounded-xl overflow-hidden border-2 flex-shrink-0 transition ${i === currentShowroomPhotoIdx ? 'border-gold-500 opacity-100 scale-[1.02]' : 'border-transparent opacity-50 hover:opacity-85'}">
+                    <img src="${src}" onerror="this.src='https://placehold.co/200x120/0F172A/C5A87A?text=MYA'" class="w-full h-full object-cover" alt="Miniatura ${i + 1}">
+                </button>
+            `).join("");
+        }
+
+        function selectShowroomPhoto(idx) {
+            if (idx === currentShowroomPhotoIdx) return;
+            currentShowroomPhotoIdx = idx;
+            updateShowroomGallery(false);
+        }
+
+        function nextShowroomPhoto() {
+            if (!currentShowroomVehicle || !currentShowroomVehicle.images) return;
+            currentShowroomPhotoIdx = (currentShowroomPhotoIdx + 1) % currentShowroomVehicle.images.length;
+            updateShowroomGallery(false);
+        }
+
+        function prevShowroomPhoto() {
+            if (!currentShowroomVehicle || !currentShowroomVehicle.images) return;
+            currentShowroomPhotoIdx = (currentShowroomPhotoIdx - 1 + currentShowroomVehicle.images.length) % currentShowroomVehicle.images.length;
+            updateShowroomGallery(false);
+        }
+
+        // =====================================================================
+        // ADMIN AUTH & UI
+        // =====================================================================
+        function updateAdminUI() {
+            const adminBar = document.getElementById("adminBar");
+            const topAdminBtn = document.getElementById("topAdminBtn");
+            const footerAdminBtn = document.getElementById("footerAdminBtn");
+
+            if (isAdmin) {
+                adminBar.classList.remove("hidden");
+                topAdminBtn.classList.add("hidden");
+                footerAdminBtn.classList.add("hidden");
+            } else {
+                adminBar.classList.add("hidden");
+                topAdminBtn.classList.remove("hidden");
+                footerAdminBtn.classList.remove("hidden");
+            }
+            lucide.createIcons();
+        }
+
+        function openLoginModal() {
+            document.getElementById("adminPinInput").value = "";
+            document.getElementById("loginModal").classList.remove("hidden");
+            setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+            lucide.createIcons();
+        }
+
+        function closeLoginModal() {
+            document.getElementById("loginModal").classList.add("hidden");
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pin = document.getElementById("adminPinInput").value.trim();
+            const savedPin = localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
+
+            if (pin === savedPin) {
+                isAdmin = true;
+                sessionStorage.setItem(SESSION_KEY, "true");
+                closeLoginModal();
+                updateAdminUI();
+                renderVehicles();
+                showToast("Modo Administrador activado", "success");
+            } else {
+                showToast("PIN incorrecto", "error");
+                document.getElementById("adminPinInput").value = "";
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            sessionStorage.removeItem(SESSION_KEY);
+            updateAdminUI();
+            renderVehicles();
+            showToast("Volviste a la Vista Cliente", "info");
+        }
+
+        function openChangePinModal() {
+            if (!isAdmin) return;
+            document.getElementById("newPinInput").value = "";
+            document.getElementById("confirmPinInput").value = "";
+            document.getElementById("changePinModal").classList.remove("hidden");
+        }
+
+        function closeChangePinModal() {
+            document.getElementById("changePinModal").classList.add("hidden");
+        }
+
+        function handleChangePin(e) {
+            e.preventDefault();
+            const p1 = document.getElementById("newPinInput").value.trim();
+            const p2 = document.getElementById("confirmPinInput").value.trim();
+            if (p1 !== p2) {
+                showToast("Los PIN no coinciden", "error");
+                return;
+            }
+            localStorage.setItem(PIN_KEY, p1);
+            closeChangePinModal();
+            showToast("PIN actualizado correctamente", "success");
+        }
+
+        // =====================================================================
+        // FILTERS & CATALOG RENDERING
+        // =====================================================================
+        function populateFilterOptions() {
+            const brandSelect = document.getElementById("filterBrand");
+            const yearSelect = document.getElementById("filterMinYear");
+            const curBrand = brandSelect.value;
+            const curYear = yearSelect.value;
+
+            const brands = [...new Set(vehicles.map(v => v.brand).filter(Boolean))].sort();
+            brandSelect.innerHTML = `<option value="">Todas las marcas</option>` +
+                brands.map(b => `<option value="${b}">${b}</option>`).join("");
+            brandSelect.value = brands.includes(curBrand) ? curBrand : "";
+
+            const years = [...new Set(vehicles.map(v => v.year).filter(Boolean))].sort((a, b) => b - a);
+            yearSelect.innerHTML = `<option value="">Año mínimo</option>` +
+                years.map(y => `<option value="${y}">Desde ${y}</option>`).join("");
+            yearSelect.value = years.map(String).includes(curYear) ? curYear : "";
+        }
+
+        function resetFilters() {
+            document.getElementById("filterSearch").value = "";
+            document.getElementById("filterBrand").value = "";
+            document.getElementById("filterMinYear").value = "";
+            document.getElementById("filterCurrency").value = "";
+            document.getElementById("filterSort").value = "default";
+            renderVehicles();
+        }
+
+        function applyFilters() {
+            renderVehicles();
+        }
+
+        function renderVehicles() {
+            const query = document.getElementById("filterSearch").value.trim().toLowerCase();
+            const brand = document.getElementById("filterBrand").value;
+            const minYear = document.getElementById("filterMinYear").value;
+            const currency = document.getElementById("filterCurrency").value;
+            const sort = document.getElementById("filterSort").value;
+
+            const hasFilters = Boolean(query || brand || minYear || currency || sort !== "default");
+            document.getElementById("clearFiltersBtn").classList.toggle("hidden", !hasFilters);
+
+            let filtered = vehicles.filter(v => {
+                if (query) {
+                    const text = `${v.brand} ${v.model} ${v.year} ${v.transmission} ${v.fuel} ${v.color || ""}`.toLowerCase();
+                    if (!text.includes(query)) return false;
+                }
+                if (brand && v.brand !== brand) return false;
+                if (minYear && Number(v.year) < Number(minYear)) return false;
+                if (currency && v.currency !== currency) return false;
+                return true;
+            });
+
+            if (sort === "price_asc") filtered.sort((a, b) => a.price - b.price);
+            else if (sort === "price_desc") filtered.sort((a, b) => b.price - a.price);
+            else if (sort === "year_desc") filtered.sort((a, b) => b.year - a.year);
+            else if (sort === "km_asc") filtered.sort((a, b) => a.km - b.km);
+
+            document.getElementById("resultsCount").textContent =
+                `Mostrando ${filtered.length} ${filtered.length === 1 ? "vehículo" : "vehículos"}`;
+
+            const grid = document.getElementById("vehiclesGrid");
+            const emptyState = document.getElementById("emptyState");
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(v => {
+                const title = `${v.brand} ${v.model}`;
+                const mainImg = (v.images && v.images.length > 0)
+                    ? v.images[0]
+                    : `https://placehold.co/800x500/0F172A/C5A87A?text=${encodeURIComponent(title)}`;
+                const priceFormatted = formatPrice(v.price, v.currency);
+                const waText = encodeURIComponent(`Hola MYA Automotores Bendy, consulto por el ${title} (${v.year}) publicado a ${priceFormatted}.`);
+                const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+                return `
+                <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg hover:shadow-navy-900/5 hover:-translate-y-0.5 hover:border-gold-500/50 transition-all duration-300 flex flex-col justify-between ${v.sold ? 'opacity-75' : ''}">
+                    <!-- Photo 16:10 -->
+                    <div onclick="openShowroom('${v.id}')" class="relative aspect-[16/10] bg-navy-950 overflow-hidden cursor-pointer flex items-center justify-center">
+                        <img src="${mainImg}" alt="" aria-hidden="true"
+                             class="pointer-events-none absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-45 ${v.sold ? 'grayscale' : ''}">
+                        <div class="pointer-events-none absolute inset-0 bg-navy-950/30"></div>
+                        <img src="${mainImg}" alt="${title}"
+                             onerror="this.src='https://placehold.co/800x500/0F172A/C5A87A?text=MYA+Automotores+Bendy'"
+                             class="relative z-10 max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform duration-500 ease-out ${v.sold ? 'grayscale' : ''}">
+
+                        ${v.sold
+                            ? `<span class="z-20 absolute top-3 left-3 px-2.5 py-1 rounded-md bg-rose-600 text-white text-[11px] font-bold uppercase tracking-wide shadow-xs">Vendido</span>`
+                            : (v.tag ? `<span class="z-20 absolute top-3 left-3 px-2.5 py-1 rounded-md bg-navy-900/90 text-gold-400 border border-gold-500/30 text-[11px] font-semibold shadow-xs">${v.tag}</span>` : "")
+                        }
+
+                        <!-- Subtle hover indicator -->
+                        <div class="z-20 absolute inset-0 bg-navy-900/0 group-hover:bg-navy-900/20 transition-colors duration-300 flex items-center justify-center">
+                            <span class="opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 px-3.5 py-1.5 rounded-full bg-white/95 text-navy-900 text-xs font-semibold shadow-md inline-flex items-center gap-1.5">
+                                <span>Ver vehículo</span>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-gold-600"></i>
+                            </span>
+                        </div>
+
+                        ${(v.images && v.images.length > 1) ? `
+                        <span class="z-20 absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-navy-900/80 text-white text-[11px] font-medium inline-flex items-center gap-1 tabular-nums">
+                            <i data-lucide="camera" class="w-3 h-3 text-gold-400"></i> ${v.images.length}
+                        </span>` : ""}
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 onclick="openShowroom('${v.id}')" class="font-display text-lg font-bold text-navy-900 group-hover:text-gold-700 cursor-pointer leading-snug line-clamp-1 transition">
+                                ${title}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-1.5 tabular-nums">
+                                ${v.year} · ${formatKm(v.km)} · ${v.fuel}${v.category ? ` · ${v.category}` : ""}
+                            </p>
+                            <div class="mt-3.5">
+                                ${(v.precioAnterior && Number(v.precioAnterior) > Number(v.price) && !v.sold)
+                                    ? `<p class="text-xs font-semibold text-slate-400 line-through tabular-nums">ANTES ${formatPrice(v.precioAnterior, v.currency)}</p>`
+                                    : ""}
+                                <p class="font-display text-2xl font-extrabold tabular-nums ${v.sold ? 'text-slate-400 line-through' : 'text-navy-900'}">
+                                    ${priceFormatted}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Client Actions -->
+                        <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+                            <button onclick="openShowroom('${v.id}')"
+                                    class="py-2.5 px-3 rounded-xl border border-slate-200 hover:border-navy-900 text-navy-900 text-xs font-semibold transition">
+                                Ver vehículo
+                            </button>
+                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                               class="py-2.5 px-3 rounded-xl bg-wa-700 hover:bg-wa-800 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+
+                        <!-- Admin Quick Actions (Only visible when authenticated) -->
+                        ${isAdmin ? `
+                        <div class="mt-3 pt-3 border-t border-dashed border-slate-200 space-y-1.5">
+                            <button onclick="triggerQuickPhotoUpload('${v.id}')" class="w-full py-2 px-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-gold-400 text-[11px] font-semibold inline-flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                <span>Cambiar fotos</span>
+                            </button>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <button onclick="openVehicleFormModal('${v.id}')" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy-900 text-[11px] font-semibold transition">
+                                    Editar
+                                </button>
+                                <button onclick="toggleSold('${v.id}')" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy-900 text-[11px] font-semibold transition">
+                                    ${v.sold ? 'Disponible' : 'Vendido'}
+                                </button>
+                                <button onclick="requestDeleteVehicle('${v.id}')" class="py-1.5 px-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold transition">
+                                    Eliminar
+                                </button>
+                            </div>
+                        </div>` : ""}
+                    </div>
+                </article>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        // =====================================================================
+        // ADMIN: ADD / EDIT / DELETE / SOLD
+        // =====================================================================
+        function openVehicleFormModal(editId = null) {
+            if (!isAdmin) return;
+            document.getElementById("vehicleForm").reset();
+            document.getElementById("editVehicleId").value = "";
+            formPhotos = [];
+
+            if (editId) {
+                const v = vehicles.find(item => item.id === editId);
+                if (!v) return;
+                document.getElementById("formModalTitle").textContent = "Editar vehículo";
+                document.getElementById("editVehicleId").value = v.id;
+                document.getElementById("inputBrand").value = v.brand;
+                document.getElementById("inputModel").value = v.model;
+                document.getElementById("inputYear").value = v.year;
+                document.getElementById("inputKm").value = v.km;
+                document.getElementById("inputCurrency").value = v.currency;
+                document.getElementById("inputPrice").value = v.price;
+                document.getElementById("inputOldPrice").value = v.precioAnterior || "";
+                document.getElementById("inputCategory").value = v.category || "";
+                document.getElementById("inputTransmission").value = v.transmission;
+                document.getElementById("inputFuel").value = v.fuel;
+                document.getElementById("inputColor").value = v.color || "";
+                document.getElementById("inputTag").value = v.tag || "";
+                document.getElementById("inputDriveFolder").value = v.driveFolder || "";
+                document.getElementById("inputDescription").value = v.description || "";
+                formPhotos = [...(v.images || [])];
+            } else {
+                document.getElementById("formModalTitle").textContent = "Cargar vehículo";
+            }
+
+            renderFormPhotos();
+            document.getElementById("vehicleFormModal").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            lucide.createIcons();
+        }
+
+        function closeVehicleFormModal() {
+            document.getElementById("vehicleFormModal").classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        function handleDropPhotos(e) {
+            e.preventDefault();
+            document.getElementById("dropZone").classList.remove("border-gold-500", "bg-slate-100");
+            const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith("image/"));
+            processImageFiles(files);
+        }
+
+        function handlePhotoFiles(event) {
+            const files = Array.from(event.target.files).filter(f => f.type.startsWith("image/"));
+            processImageFiles(files);
+            event.target.value = "";
+        }
+
+        function processImageFiles(files) {
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        const MAX_W = 1100;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > MAX_W) {
+                            h = Math.round(h * (MAX_W / w));
+                            w = MAX_W;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                        formPhotos.push(canvas.toDataURL("image/jpeg", 0.82));
+                        renderFormPhotos();
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderFormPhotos() {
+            const box = document.getElementById("formPhotoPreviews");
+            if (formPhotos.length === 0) {
+                box.classList.add("hidden");
+                box.innerHTML = "";
+                return;
+            }
+            box.classList.remove("hidden");
+            box.innerHTML = formPhotos.map((src, i) => `
+                <div class="relative w-20 h-14 rounded-lg overflow-hidden border border-slate-200 flex-shrink-0 group">
+                    <img src="${src}" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeFormPhoto(${i})" class="absolute inset-0 bg-rose-600/80 text-white opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join("");
+            lucide.createIcons();
+        }
+
+        function removeFormPhoto(idx) {
+            formPhotos.splice(idx, 1);
+            renderFormPhotos();
+        }
+
+        function handleSaveVehicle(e) {
+            e.preventDefault();
+            if (!isAdmin) return;
+
+            const editId = document.getElementById("editVehicleId").value;
+            const brand = document.getElementById("inputBrand").value.trim();
+            const model = document.getElementById("inputModel").value.trim();
+            const year = Number(document.getElementById("inputYear").value);
+            const km = Number(document.getElementById("inputKm").value);
+            const currency = document.getElementById("inputCurrency").value;
+            const price = Number(document.getElementById("inputPrice").value);
+            const oldPriceRaw = document.getElementById("inputOldPrice").value;
+            const precioAnterior = oldPriceRaw ? Number(oldPriceRaw) : null;
+            const category = document.getElementById("inputCategory").value.trim();
+            const transmission = document.getElementById("inputTransmission").value;
+            const fuel = document.getElementById("inputFuel").value;
+            const color = document.getElementById("inputColor").value.trim();
+            const tag = document.getElementById("inputTag").value.trim();
+            const driveFolder = document.getElementById("inputDriveFolder").value.trim();
+            const description = document.getElementById("inputDescription").value.trim();
+
+            const existing = editId ? vehicles.find(v => v.id === editId) : null;
+            const record = {
+                id: editId || "veh-" + Date.now(),
+                brand,
+                model,
+                year,
+                km,
+                currency,
+                price,
+                precioAnterior,
+                category,
+                transmission,
+                fuel,
+                color,
+                tag,
+                sold: existing ? existing.sold : false,
+                driveFolder,
+                description,
+                images: formPhotos.length > 0
+                    ? [...formPhotos]
+                    : [`https://placehold.co/1200x700/0F172A/C5A87A?text=${encodeURIComponent(brand + " " + model)}`]
+            };
+
+            if (editId) {
+                const idx = vehicles.findIndex(v => v.id === editId);
+                if (idx !== -1) vehicles[idx] = record;
+                showToast("Vehículo actualizado", "success");
+            } else {
+                vehicles.unshift(record);
+                showToast("Vehículo publicado en el catálogo", "success");
+            }
+
+            saveVehicles();
+            populateFilterOptions();
+            renderVehicles();
+            closeVehicleFormModal();
+        }
+
+        function toggleSold(id) {
+            if (!isAdmin) return;
+            const idx = vehicles.findIndex(v => v.id === id);
+            if (idx === -1) return;
+            vehicles[idx].sold = !vehicles[idx].sold;
+            saveVehicles();
+            renderVehicles();
+            showToast(vehicles[idx].sold ? "Marcado como Vendido" : "Marcado como Disponible", "info");
+        }
+
+        // Quick 1-Tap Photo Replacement from Admin Card
+        function triggerQuickPhotoUpload(id) {
+            if (!isAdmin) return;
+            quickPhotoVehicleId = id;
+            const input = document.getElementById("quickPhotoInput");
+            input.value = "";
+            input.click();
+        }
+
+        function handleQuickPhotoChange(event) {
+            if (!isAdmin || !quickPhotoVehicleId) return;
+            const files = Array.from(event.target.files).filter(f => f.type.startsWith("image/"));
+            if (files.length === 0) return;
+
+            const idx = vehicles.findIndex(v => v.id === quickPhotoVehicleId);
+            if (idx === -1) return;
+
+            const compressed = [];
+            let processed = 0;
+
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        const MAX_W = 1100;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > MAX_W) {
+                            h = Math.round(h * (MAX_W / w));
+                            w = MAX_W;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                        compressed.push(canvas.toDataURL("image/jpeg", 0.82));
+                        processed++;
+                        if (processed === files.length) {
+                            vehicles[idx].images = compressed;
+                            saveVehicles();
+                            renderVehicles();
+                            showToast(`Fotos actualizadas (${compressed.length})`, "success");
+                            quickPhotoVehicleId = null;
+                        }
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function requestDeleteVehicle(id) {
+            if (!isAdmin) return;
+            const v = vehicles.find(item => item.id === id);
+            if (!v) return;
+            pendingDeleteId = id;
+            document.getElementById("deleteConfirmText").textContent = `¿Querés eliminar "${v.brand} ${v.model} (${v.year})" del catálogo?`;
+            document.getElementById("deleteConfirmModal").classList.remove("hidden");
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteId = null;
+            document.getElementById("deleteConfirmModal").classList.add("hidden");
+        }
+
+        function confirmDeleteVehicle() {
+            if (!isAdmin || !pendingDeleteId) return;
+            vehicles = vehicles.filter(v => v.id !== pendingDeleteId);
+            saveVehicles();
+            populateFilterOptions();
+            renderVehicles();
+            closeDeleteModal();
+            showToast("Vehículo eliminado", "info");
+        }
+
+        // =====================================================================
+        // JSON BACKUP & RESTORE
+        // =====================================================================
+        function exportCatalogJSON() {
+            if (!isAdmin) return;
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(vehicles, null, 2));
+            const a = document.createElement("a");
+            a.href = dataStr;
+            a.download = `mya-automotores-bendy-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast("Respaldo JSON descargado", "success");
+        }
+
+        function importCatalogJSON(e) {
+            if (!isAdmin) return;
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    if (Array.isArray(parsed)) {
+                        vehicles = parsed;
+                        saveVehicles();
+                        populateFilterOptions();
+                        renderVehicles();
+                        showToast(`Se importaron ${parsed.length} vehículos`, "success");
+                    } else {
+                        showToast("El archivo JSON no tiene un formato válido", "error");
+                    }
+                } catch {
+                    showToast("Error al leer el archivo JSON", "error");
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = "";
+        }
+
+        // =====================================================================
+        // TOAST NOTIFICATIONS
+        // =====================================================================
+        function showToast(msg, type = "info") {
+            const container = document.getElementById("toastContainer");
+            const el = document.createElement("div");
+            const styles = {
+                success: "bg-navy-900 text-white border border-gold-500/50",
+                error: "bg-rose-600 text-white",
+                info: "bg-navy-900 text-white border border-white/10"
+            };
+            el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 ${styles[type] || styles.info}`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                el.style.transform = "translateY(6px)";
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
